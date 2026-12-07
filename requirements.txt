@@ -1,0 +1,11 @@
+torch>=2.0
+numpy
+capstone>=5.0
+pyelftools
+scikit-learn
+matplotlib
+pandas
+tqdm
+bert-pytorch==0.0.1a4   # class definitions for the pickled PalmTree checkpoint (install with --no-deps if pip complains)
+nbformat
+jupyter

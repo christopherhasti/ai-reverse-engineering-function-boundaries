@@ -1,0 +1,65 @@
+{
+ "clang_O0": {
+  "binaries": 237,
+  "functions": 3530,
+  "bytes": 1832508,
+  "instructions": 390401,
+  "starts_on_insn_boundary": 1.0
+ },
+ "clang_O1": {
+  "binaries": 237,
+  "functions": 2394,
+  "bytes": 1022866,
+  "instructions": 262050,
+  "starts_on_insn_boundary": 1.0
+ },
+ "clang_O2": {
+  "binaries": 237,
+  "functions": 2393,
+  "bytes": 1098384,
+  "instructions": 280254,
+  "starts_on_insn_boundary": 1.0
+ },
+ "clang_O3": {
+  "binaries": 237,
+  "functions": 2373,
+  "bytes": 1207391,
+  "instructions": 307150,
+  "starts_on_insn_boundary": 1.0
+ },
+ "gcc_O0": {
+  "binaries": 237,
+  "functions": 3573,
+  "bytes": 1499510,
+  "instructions": 360813,
+  "starts_on_insn_boundary": 1.0
+ },
+ "gcc_O1": {
+  "binaries": 237,
+  "functions": 2739,
+  "bytes": 835315,
+  "instructions": 209771,
+  "starts_on_insn_boundary": 1.0
+ },
+ "gcc_O2": {
+  "binaries": 237,
+  "functions": 2587,
+  "bytes": 976905,
+  "instructions": 244751,
+  "starts_on_insn_boundary": 1.0
+ },
+ "gcc_O2_cet": {
+  "binaries": 52,
+  "functions": 979,
+  "bytes": 494560,
+  "instructions": 120132,
+  "starts_on_insn_boundary": 1.0
+ },
+ "gcc_O3": {
+  "binaries": 237,
+  "functions": 2560,
+  "bytes": 1270998,
+  "instructions": 315123,
+  "starts_on_insn_boundary": 1.0
+ }
+}

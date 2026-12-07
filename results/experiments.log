@@ -1,0 +1,135 @@
+
+######## E1 ########
+E1 seed0 [palmtree] epoch  1 loss 0.0383  val P 0.956 R 0.947 F1 0.952  (19s)
+E1 seed0 [palmtree] epoch  2 loss 0.0064  val P 0.952 R 0.968 F1 0.960  (19s)
+E1 seed0 [palmtree] epoch  3 loss 0.0043  val P 0.955 R 0.972 F1 0.964  (19s)
+E1 seed0 [palmtree] epoch  4 loss 0.0028  val P 0.956 R 0.967 F1 0.962  (19s)
+E1 seed0 [palmtree] epoch  5 loss 0.0019  val P 0.972 R 0.977 F1 0.975  (19s)
+E1 seed0 [palmtree] epoch  6 loss 0.0015  val P 0.950 R 0.976 F1 0.963  (19s)
+E1 seed0 [palmtree] epoch  7 loss 0.0010  val P 0.982 R 0.966 F1 0.974  (18s)
+E1 seed0 [palmtree] epoch  8 loss 0.0009  val P 0.965 R 0.980 F1 0.973  (18s)
+E1 seed0 [palmtree] epoch  9 loss 0.0008  val P 0.980 R 0.976 F1 0.978  (18s)
+E1 seed0 [palmtree] epoch 10 loss 0.0007  val P 0.980 R 0.973 F1 0.977  (19s)
+E1 palmtree seed0: F1 0.9688  (205s)
+E1 seed1 [palmtree] epoch  1 loss 0.0393  val P 0.959 R 0.952 F1 0.956  (20s)
+E1 seed1 [palmtree] epoch  2 loss 0.0061  val P 0.896 R 0.989 F1 0.940  (19s)
+E1 seed1 [palmtree] epoch  3 loss 0.0037  val P 0.922 R 0.981 F1 0.951  (30s)
+E1 seed1 [palmtree] epoch  4 loss 0.0024  val P 0.956 R 0.979 F1 0.967  (33s)
+E1 seed1 [palmtree] epoch  5 loss 0.0017  val P 0.916 R 0.985 F1 0.949  (18s)
+E1 seed1 [palmtree] epoch  6 loss 0.0014  val P 0.963 R 0.978 F1 0.970  (20s)
+E1 seed1 [palmtree] epoch  7 loss 0.0011  val P 0.967 R 0.978 F1 0.973  (20s)
+E1 seed1 [palmtree] epoch  8 loss 0.0008  val P 0.979 R 0.970 F1 0.974  (19s)
+E1 seed1 [palmtree] epoch  9 loss 0.0007  val P 0.975 R 0.977 F1 0.976  (19s)
+E1 seed1 [palmtree] epoch 10 loss 0.0006  val P 0.977 R 0.977 F1 0.977  (21s)
+E1 palmtree seed1: F1 0.9705  (234s)
+E1 seed2 [palmtree] epoch  1 loss 0.0369  val P 0.952 R 0.955 F1 0.953  (19s)
+E1 seed2 [palmtree] epoch  2 loss 0.0063  val P 0.934 R 0.973 F1 0.953  (20s)
+E1 seed2 [palmtree] epoch  3 loss 0.0037  val P 0.947 R 0.970 F1 0.959  (18s)
+E1 seed2 [palmtree] epoch  4 loss 0.0027  val P 0.966 R 0.970 F1 0.968  (19s)
+E1 seed2 [palmtree] epoch  5 loss 0.0021  val P 0.970 R 0.972 F1 0.971  (18s)
+E1 seed2 [palmtree] epoch  6 loss 0.0016  val P 0.968 R 0.976 F1 0.972  (18s)
+E1 seed2 [palmtree] epoch  7 loss 0.0013  val P 0.978 R 0.972 F1 0.975  (18s)
+E1 seed2 [palmtree] epoch  8 loss 0.0010  val P 0.980 R 0.970 F1 0.975  (18s)
+E1 seed2 [palmtree] epoch  9 loss 0.0008  val P 0.973 R 0.970 F1 0.972  (18s)
+E1 seed2 [palmtree] epoch 10 loss 0.0008  val P 0.973 R 0.971 F1 0.972  (19s)
+E1 palmtree seed2: F1 0.9653  (198s)
+E1 seed0 [opcode] epoch  1 loss 0.0392  val P 0.928 R 0.965 F1 0.946  (17s)
+E1 seed0 [opcode] epoch  2 loss 0.0078  val P 0.921 R 0.972 F1 0.946  (17s)
+E1 seed0 [opcode] epoch  3 loss 0.0055  val P 0.940 R 0.976 F1 0.958  (16s)
+E1 seed0 [opcode] epoch  4 loss 0.0039  val P 0.949 R 0.981 F1 0.965  (17s)
+E1 seed0 [opcode] epoch  5 loss 0.0031  val P 0.961 R 0.981 F1 0.971  (17s)
+E1 seed0 [opcode] epoch  6 loss 0.0025  val P 0.961 R 0.981 F1 0.971  (18s)
+E1 seed0 [opcode] epoch  7 loss 0.0018  val P 0.980 R 0.973 F1 0.977  (18s)
+E1 seed0 [opcode] epoch  8 loss 0.0017  val P 0.969 R 0.980 F1 0.975  (17s)
+E1 seed0 [opcode] epoch  9 loss 0.0014  val P 0.972 R 0.973 F1 0.973  (17s)
+E1 seed0 [opcode] epoch 10 loss 0.0014  val P 0.977 R 0.972 F1 0.975  (17s)
+E1 opcode seed0: F1 0.9602  (189s)
+E1 seed1 [opcode] epoch  1 loss 0.0407  val P 0.935 R 0.957 F1 0.946  (17s)
+E1 seed1 [opcode] epoch  2 loss 0.0077  val P 0.907 R 0.975 F1 0.940  (17s)
+E1 seed1 [opcode] epoch  3 loss 0.0049  val P 0.963 R 0.967 F1 0.965  (18s)
+E1 seed1 [opcode] epoch  4 loss 0.0038  val P 0.948 R 0.978 F1 0.962  (17s)
+E1 seed1 [opcode] epoch  5 loss 0.0031  val P 0.938 R 0.978 F1 0.958  (16s)
+E1 seed1 [opcode] epoch  6 loss 0.0024  val P 0.971 R 0.973 F1 0.972  (16s)
+E1 seed1 [opcode] epoch  7 loss 0.0020  val P 0.963 R 0.962 F1 0.963  (16s)
+E1 seed1 [opcode] epoch  8 loss 0.0016  val P 0.975 R 0.962 F1 0.969  (16s)
+E1 seed1 [opcode] epoch  9 loss 0.0012  val P 0.971 R 0.965 F1 0.968  (16s)
+E1 seed1 [opcode] epoch 10 loss 0.0012  val P 0.969 R 0.966 F1 0.967  (16s)
+E1 opcode seed1: F1 0.9646  (181s)
+E1 seed2 [opcode] epoch  1 loss 0.0423  val P 0.874 R 0.977 F1 0.923  (16s)
+E1 seed2 [opcode] epoch  2 loss 0.0081  val P 0.886 R 0.972 F1 0.927  (16s)
+E1 seed2 [opcode] epoch  3 loss 0.0051  val P 0.965 R 0.964 F1 0.964  (16s)
+E1 seed2 [opcode] epoch  4 loss 0.0042  val P 0.959 R 0.964 F1 0.961  (16s)
+E1 seed2 [opcode] epoch  5 loss 0.0033  val P 0.961 R 0.972 F1 0.967  (16s)
+E1 seed2 [opcode] epoch  6 loss 0.0025  val P 0.933 R 0.980 F1 0.956  (16s)
+E1 seed2 [opcode] epoch  7 loss 0.0021  val P 0.959 R 0.976 F1 0.967  (18s)
+E1 seed2 [opcode] epoch  8 loss 0.0017  val P 0.959 R 0.977 F1 0.968  (17s)
+E1 seed2 [opcode] epoch  9 loss 0.0015  val P 0.968 R 0.971 F1 0.970  (16s)
+E1 seed2 [opcode] epoch 10 loss 0.0016  val P 0.967 R 0.967 F1 0.967  (16s)
+E1 opcode seed2: F1 0.9641  (180s)
+E1 seed0 [byte] epoch  1 loss 0.0319  val P 0.868 R 0.925 F1 0.896  (101s)
+E1 seed0 [byte] epoch  2 loss 0.0036  val P 0.829 R 0.967 F1 0.892  (100s)
+E1 seed0 [byte] epoch  3 loss 0.0024  val P 0.916 R 0.950 F1 0.933  (102s)
+E1 seed0 [byte] epoch  4 loss 0.0016  val P 0.861 R 0.973 F1 0.914  (103s)
+E1 seed0 [byte] epoch  5 loss 0.0012  val P 0.917 R 0.965 F1 0.940  (103s)
+E1 seed0 [byte] epoch  6 loss 0.0009  val P 0.888 R 0.970 F1 0.927  (107s)
+E1 seed0 [byte] epoch  7 loss 0.0008  val P 0.929 R 0.967 F1 0.947  (102s)
+E1 seed0 [byte] epoch  8 loss 0.0008  val P 0.926 R 0.967 F1 0.946  (103s)
+E1 byte seed0: F1 0.9411  (881s)
+==> wrote results/raw/E1_main.json
+######## E1 done in 2084s
+
+######## E2 ########
+E2 palmtree train gcc_O0: {'gcc_O0': 0.9996, 'gcc_O1': 0.2867, 'gcc_O2': 0.1896, 'gcc_O3': 0.1531}
+E2 palmtree train gcc_O1: {'gcc_O0': 0.9008, 'gcc_O1': 0.9409, 'gcc_O2': 0.2941, 'gcc_O3': 0.2956}
+E2 palmtree train gcc_O2: {'gcc_O0': 0.8737, 'gcc_O1': 0.8959, 'gcc_O2': 0.9112, 'gcc_O3': 0.9013}
+E2 palmtree train gcc_O3: {'gcc_O0': 0.9325, 'gcc_O1': 0.9, 'gcc_O2': 0.8898, 'gcc_O3': 0.885}
+E2 opcode train gcc_O0: {'gcc_O0': 0.9886, 'gcc_O1': 0.3395, 'gcc_O2': 0.3253, 'gcc_O3': 0.3108}
+E2 opcode train gcc_O1: {'gcc_O0': 0.9869, 'gcc_O1': 0.9278, 'gcc_O2': 0.7009, 'gcc_O3': 0.6995}
+E2 opcode train gcc_O2: {'gcc_O0': 0.9831, 'gcc_O1': 0.7735, 'gcc_O2': 0.864, 'gcc_O3': 0.8787}
+E2 opcode train gcc_O3: {'gcc_O0': 0.7887, 'gcc_O1': 0.7702, 'gcc_O2': 0.8715, 'gcc_O3': 0.8809}
+E2 byte train gcc_O0: {'gcc_O0': 0.9968, 'gcc_O1': 0.017, 'gcc_O2': 0.0, 'gcc_O3': 0.0}
+E2 byte train gcc_O1: {'gcc_O0': 0.2618, 'gcc_O1': 0.6879, 'gcc_O2': 0.0336, 'gcc_O3': 0.0302}
+E2 byte train gcc_O2: {'gcc_O0': 0.0325, 'gcc_O1': 0.0933, 'gcc_O2': 0.6705, 'gcc_O3': 0.6663}
+E2 byte train gcc_O3: {'gcc_O0': 0.0773, 'gcc_O1': 0.2516, 'gcc_O2': 0.7314, 'gcc_O3': 0.7334}
+==> wrote results/raw/E2_cross_opt.json
+######## E2 done in 638s
+
+######## E3 ########
+E3 palmtree gcc->gcc: F1 0.9609
+E3 palmtree gcc->clang: F1 0.9489
+E3 palmtree clang->clang: F1 0.9819
+E3 palmtree clang->gcc: F1 0.8182
+E3 opcode gcc->gcc: F1 0.9516
+E3 opcode gcc->clang: F1 0.9385
+E3 opcode clang->clang: F1 0.9811
+E3 opcode clang->gcc: F1 0.8195
+E3 byte gcc->gcc: F1 0.8982
+E3 byte gcc->clang: F1 0.8772
+E3 byte clang->clang: F1 0.9623
+E3 byte clang->gcc: F1 0.7351
+==> wrote results/raw/E3_cross_compiler.json
+######## E3 done in 1042s
+
+######## E4 ########
+E4 repo-style samples: train 9773, test 6233
+E4 repo_model_on_repo_windows: P 0.991 R 0.991 F1 0.991
+E4 repo_model_on_real_binaries: P 0.091 R 0.284 F1 0.138
+E4 real_model_on_repo_windows: P 0.958 R 0.936 F1 0.947
+E4 real_model_on_real_binaries: P 0.980 R 0.958 F1 0.969
+==> wrote results/raw/E4_repo_sampling.json
+######## E4 done in 53s
+
+######## E5 ########
+E5 heuristic: gcc_O2 F1 0.387  gcc_O2_cet F1 0.399
+E5 heuristic_no_endbr_rule: gcc_O2 F1 0.387  gcc_O2_cet F1 0.390
+E5 gbt: gcc_O2 F1 0.818  gcc_O2_cet F1 0.856
+E5 palmtree: gcc_O2 F1 0.938  gcc_O2_cet F1 0.834
+E5 opcode: gcc_O2 F1 0.931  gcc_O2_cet F1 0.913
+E5 byte: gcc_O2 F1 0.889  gcc_O2_cet F1 0.940
+==> wrote results/raw/E5_cet.json
+######## E5 done in 25s
+
+######## E6 ########
+E6 {'test_bytes': 5320688, 'heuristic_sec': 0.4460451602935791, 'palmtree_sec': 10.978571891784668, 'palmtree_params': 199170, 'opcode_sec': 11.615235328674316, 'opcode_params': 182402, 'byte_sec': 49.404321908950806, 'byte_params': 130370, 'palmtree_transformer_params': 3228416}
+==> wrote results/raw/E6_speed.json
+######## E6 done in 73s

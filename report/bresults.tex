@@ -1,0 +1,26 @@
+% Results of B1-B4 (handbook model replication).  Numbers: numbers.tex.
+Table~\ref{tab:b} reports the replication. Measured the way the released code measures it, on its own windows, the chapter's model looks excellent: validation F1 is \RS{b-B1-val-f1} over three seeds, and \RS{b-B1-testwindows-f1} on windows built the same way from the unseen test programs. Fixing the alignment bug (B2) raises unseen-window F1 to \RS{b-B2-testwindows-f1}. The bug therefore does cost accuracy on the task the model is trained for. Rewriting tokens into PalmTree's format (B3) changes little on windows (\RS{b-B3-testwindows-f1}), even though it cuts the share of unknown tokens from \R{b-unk-repo}\% to \R{b-unk-palmtree}\%. Inside a window that always holds exactly one start between positions 5 and 15, the tokens that survive are enough.
+
+\begin{table}[t]
+\caption{Replication of the released boundary model. Windows: the released sampling (mean $\pm$ std, 3 seeds). Whole binaries (B4): every instruction of the unseen test binaries, seed-0 model of each variant; the E1 row is the mean of three seeds.}
+\label{tab:b}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcc|ccc@{}}
+\toprule
+ & \multicolumn{2}{c|}{Windows, F1} & \multicolumn{3}{c}{Whole binaries (B4)}\\
+Variant & Val. & Unseen progs. & P & R & F1\\
+\midrule
+B1 released & \R{b-B1-val-f1} & \RS{b-B1-testwindows-f1} & \R{b4-B1-precision} & \R{b4-B1-recall} & \R{b4-B1-f1}\\
+B2 aligned & \R{b-B2-val-f1} & \RS{b-B2-testwindows-f1} & \R{b4-B2-precision} & \R{b4-B2-recall} & \R{b4-B2-f1}\\
+B3 tokens & \R{b-B3-val-f1} & \RS{b-B3-testwindows-f1} & \R{b4-B3-precision} & \R{b4-B3-recall} & \R{b4-B3-f1}\\
+B2+B3 & \R{b-B2B3-val-f1} & \RS{b-B2B3-testwindows-f1} & \R{b4-B2B3-precision} & \R{b4-B2B3-recall} & \R{b4-B2B3-f1}\\
+\midrule
+E1 tagger & -- & -- & \R{e1-palmtree-precision} & \R{e1-palmtree-recall} & \R{e1-palmtree-f1}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+B4 shows that none of these window scores carries over to real binaries. Scanned over every instruction of the unseen test binaries, the released model finds function starts with a precision of \R{b4-B1-precision} and a recall of \R{b4-B1-recall} (F1 \R{b4-B1-f1}), and the three modified variants score between \R{b4-B2B3-f1} and \R{b4-B3-f1}. We scanned with one model per variant, so the small differences between variants should not be over-read. The gap to the E1 tagger, which reaches \R{e1-palmtree-f1} on the same binaries, is the result that matters.
+
+The breakdown by configuration explains the gap. The released model does well only where real code looks like its training windows. F1 is \R{b4-B1-gcc_O0} on gcc \ins{O0} and \R{b4-B1-gcc_O1} on gcc \ins{O1}, but at most \R{b4-B1-others-max} in every other configuration. In gcc \ins{O0} and \ins{O1} code, functions are placed back to back: \R{pad-gcc_O0}\% of the test functions are preceded by alignment padding. In the other six configurations, \R{pad-gcc_O3}--\R{pad-clang_O3}\% are. The released sampling joins a function's tail directly to its own head, so the model never sees padding in front of a start, and it fails wherever nearly every start has padding in front of it. Fixing the alignment bug helps the model fit its synthetic task better, and fixing the tokens changes little. Neither can teach the model a layout it was never shown. For this use case, how samples are formed matters more than either of the model details.

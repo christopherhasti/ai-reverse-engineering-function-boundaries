@@ -1,0 +1,42 @@
+
+[1] Use existing binary data/bin/gcc_O2/chibicc
+
+[2] Strip the binary (this is what an analyst actually receives)
+   $ nm chibicc.stripped  ->  nm: /tmp/tmp4sykf4_p/chibicc.stripped: no symbols
+   .text section: 87,554 bytes at 0x3360
+
+[3] Disassemble (capstone, linear sweep) and normalize for PalmTree
+   21,206 instructions, 3,286 unique after normalization
+   movq xmm5, qword ptr [rip + 0x19532]   -> movq xmm5 qword [ rel address ]
+   movq xmm7, qword ptr [rip + 0x19542]   -> movq xmm7 qword [ rel address ]
+   mov dword ptr [rsp], edi               -> mov dword [ rsp ] edi
+   lea rdi, [rip + 0x5450]                -> lea rdi [ rel address ]
+
+[4] Predict function starts: Handbook's released model (B1), PalmTree + BiLSTM
+   Handbook's released model (B1)        119 starts predicted  (1.32s)
+   PalmTree + BiLSTM                     171 starts predicted  (0.31s)
+
+[5] Recovered functions (PalmTree + BiLSTM)
+      address  P(start)  verdict   true name                  first instructions
+   (showing the first 12 of 173 rows; --all-rows prints every one)
+   0x00003360     0.972  TP        main                       push r15 ; mov r15, rsi ; push r14
+   0x00004b60     1.000  TP        getTypeId                  cmp dword ptr [rdi], 8 ; ja 0x4bed ; mov eax, dword ptr [rdi
+   0x00004bb0     0.940  FP        -                          movzx eax, byte ptr [rdi + 0xc] ; shl eax, 2 ; ret
+   0x00004bc0     0.792  FP        -                          cmp byte ptr [rdi + 0xc], 1 ; sbb eax, eax ; and eax, 0xffff
+   0x00004c00     1.000  TP        has_flonum                 push r15 ; mov r15d, ecx ; push r14
+   0x00004ce0     1.000  TP        println                    sub rsp, 0xd8 ; mov qword ptr [rsp + 0x28], rsi ; mov qword 
+   0x00004dc0     0.723  TP        store_gp                   cmp edx, 4 ; je 0x4e10 ; jg 0x4df8
+   0x00004e30     0.999  FP        -                          test edx, edx ; jle 0x4ea8 ; push r15
+   0x00004eb0     0.999  TP        cmp_zero                   push rbx ; mov eax, dword ptr [rdi] ; cmp eax, 7
+   0x00004f70     0.944  TP        load                       mov eax, dword ptr [rdi] ; cmp eax, 8 ; je 0x4fe0
+   0x00005030     1.000  TP        store                      push r13 ; xor eax, eax ; lea rsi, [rip + 0x146ec]
+   0x00005130     1.000  TP        gen_expr                   push r15 ; push r14 ; push r13
+
+[6] Score against ground truth from the unstripped symbol table
+   approach                                  P      R     F1   TP  FP  FN
+   Handbook's released model (B1)        0.370  0.259  0.304   44  75 126
+   PalmTree + BiLSTM                     0.982  0.988  0.985  168   3   2
+
+   In plain words:
+   Handbook's released model (B1): found 44 of 170 functions, 75 false alarms
+   PalmTree + BiLSTM: found 168 of 170 functions, 3 false alarms

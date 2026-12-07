@@ -1,0 +1,51 @@
+
+[1] Use existing binary demo/sample_gcc_O2
+
+[2] Strip the binary (this is what an analyst actually receives)
+   $ nm sample_gcc_O2.stripped  ->  nm: /tmp/tmplf2qimpf/sample_gcc_O2.stripped: no symbols
+   .text section: 1,013 bytes at 0x1080
+
+[3] Disassemble (capstone, linear sweep) and normalize for PalmTree
+   276 instructions, 148 unique after normalization
+   lea r13, [rip + 0x2ced]                -> lea r13 [ rel address ]
+   lea r12, [rip + 0xfa4]                 -> lea r12 [ rel address ]
+   movdqa xmm0, xmmword ptr [rip + 0x1002] -> movdqa xmm0 xmmword [ rel address ]
+   mov rax, qword ptr fs:[0x28]           -> mov rax qword fs : [ 0x28 ]
+
+[4] Predict function starts: Heuristic (prologue/padding rules), Handbook's released model (B1), Byte-level Bi-RNN (Shin et al.), Opcode-embedding BiLSTM, PalmTree + BiLSTM
+   Heuristic (prologue/padding rules)     21 starts predicted  (0.00s)
+   Handbook's released model (B1)          2 starts predicted  (0.07s)
+   Byte-level Bi-RNN (Shin et al.)        10 starts predicted  (0.04s)
+   Opcode-embedding BiLSTM                10 starts predicted  (0.02s)
+   PalmTree + BiLSTM                      13 starts predicted  (0.33s)
+
+[5] Recovered functions (PalmTree + BiLSTM)
+      address  P(start)  verdict   true name                  first instructions
+   0x00001080     0.957  TP        main                       push r14 ; mov r14, rsi ; mov esi, 5
+   0x00001270     0.995  TP        add                        lea eax, [rdi + rsi] ; ret ; nop word ptr cs:[rax + rax]
+   0x00001280     0.999  TP        sub                        mov eax, edi ; sub eax, esi ; ret
+   0x00001290     0.992  TP        mul                        mov eax, edi ; imul eax, esi ; ret
+   0x000012a0     1.000  TP        die                        push rax ; pop rax ; lea rdx, [rip + 0xd5b]
+   0x000012d0     1.000  TP        divide                     test esi, esi ; je 0x12da ; mov eax, edi
+   0x000012f0     1.000  TP        classify                   test edi, edi ; js 0x1311 ; mov eax, 0
+   0x00001320     1.000  TP        fib                        push r12 ; xor r12d, r12d ; push rbp
+   0x00001360     1.000  TP        day_name                   cmp edi, 6 ; ja 0x13e8 ; lea rdx, [rip + 0xcf4]
+   0x000013d0     0.555  FP        -                          lea rax, [rip + 0xc59] ; ret ; nop dword ptr [rax + rax]
+   0x000013e0     0.945  FP        -                          lea rax, [rip + 0xc4d] ; ret ; lea rax, [rip + 0xc4d]
+   0x000013f0     0.999  TP        checksum                   movzx edx, byte ptr [rdi] ; mov eax, 0x1505 ; test dl, dl
+   0x00001420     1.000  TP        bubble_sort                test esi, esi ; jle 0x1474 ; lea r9, [rdi + 4]
+
+[6] Score against ground truth from the unstripped symbol table
+   approach                                  P      R     F1   TP  FP  FN
+   Heuristic (prologue/padding rules)    0.476  0.909  0.625   10  11   1
+   Handbook's released model (B1)        0.500  0.091  0.154    1   1  10
+   Byte-level Bi-RNN (Shin et al.)       1.000  0.909  0.952   10   0   1
+   Opcode-embedding BiLSTM               1.000  0.909  0.952   10   0   1
+   PalmTree + BiLSTM                     0.846  1.000  0.917   11   2   0
+
+   In plain words:
+   Heuristic (prologue/padding rules): found 10 of 11 functions, 11 false alarms
+   Handbook's released model (B1): found 1 of 11 functions, 1 false alarm
+   Byte-level Bi-RNN (Shin et al.): found 10 of 11 functions, 0 false alarms
+   Opcode-embedding BiLSTM: found 10 of 11 functions, 0 false alarms
+   PalmTree + BiLSTM: found 11 of 11 functions, 2 false alarms

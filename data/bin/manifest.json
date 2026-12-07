@@ -1,0 +1,3372 @@
+[
+ {
+  "name": "algo_audio_alaw",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_cipher_affine",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_cipher_rot13",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_client_server_client",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_client_server_remote_command_exec_udp_client",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_client_server_remote_command_exec_udp_server",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_client_server_server",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_client_server_tcp_full_duplex_client",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_client_server_tcp_full_duplex_server",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_client_server_tcp_half_duplex_client",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_client_server_tcp_half_duplex_server",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_client_server_udp_client",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_client_server_udp_server",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_conversions_binary_to_decimal",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_conversions_binary_to_hexadecimal",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_conversions_binary_to_octal",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_conversions_c_atoi_str_to_integer",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_conversions_celsius_to_fahrenheit",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_conversions_decimal_to_any_base",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_conversions_decimal_to_binary",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_conversions_decimal_to_binary_recursion",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_conversions_decimal_to_hexa",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_conversions_decimal_to_octal",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_conversions_decimal_to_octal_recursion",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_conversions_hexadecimal_to_octal",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_conversions_hexadecimal_to_octal2",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_conversions_infix_to_postfix",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_conversions_infix_to_postfix2",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_conversions_int_to_string",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_conversions_octal_to_binary",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_conversions_octal_to_decimal",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_conversions_octal_to_hexadecimal",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_conversions_roman_numerals_to_decimal",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_conversions_to_decimal",
+  "split": "val",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_binary_trees_avl_tree",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_binary_trees_binary_search_tree",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_binary_trees_create_node",
+  "split": "val",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_binary_trees_red_black_tree",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_binary_trees_segment_tree",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_binary_trees_threaded_binary_trees",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_binary_trees_words_alphabetical",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_graphs_bellman_ford",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_graphs_bfs",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_graphs_dfs",
+  "split": "val",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_graphs_dijkstra",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_graphs_floyd_warshall",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_graphs_kruskal",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_graphs_strongly_connected_components",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_graphs_topological_sort",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_graphs_transitive_closure",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_heap_max_heap",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_linked_list_ascending_priority_queue",
+  "split": "val",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_linked_list_circular_doubly_linked_list",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_linked_list_doubly_linked_list",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_linked_list_merge_linked_lists",
+  "split": "val",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_linked_list_middle_element_in_list",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_linked_list_queue_linked_list",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_linked_list_singly_link_list_deletion",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_linked_list_stack_using_linked_lists",
+  "split": "val",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_queue_queue",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_stack_dynamic_stack",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_stack_main",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_stack_parenthesis",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_stack",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_trie_trie",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_data_structures_vector",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_developer_tools_test_min_printf",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_dynamic_programming_lcs",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_dynamic_programming_matrix_chain_order",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_games_hangman",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_games_naval_battle",
+  "split": "val",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_games_tic_tac_toe",
+  "split": "val",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_geometry_quaternions",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_geometry_vectors_3d",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_graphics_spirograph",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_greedy_approach_prim",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_hash_hash_adler32",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_hash_hash_blake2b",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_hash_hash_crc32",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_hash_hash_djb2",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_hash_hash_sdbm",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_hash_hash_xor8",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_leetcode_src_6",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_machine_learning_adaline_learning",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_machine_learning_k_means_clustering",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_machine_learning_kohonen_som_topology",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_machine_learning_kohonen_som_trace",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_math_armstrong_number",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_math_cantor_set",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_math_cartesian_to_polar",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_math_catalan",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_math_collatz",
+  "split": "val",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_math_euclidean_algorithm_extended",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_math_factorial",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_math_factorial_large_number",
+  "split": "val",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_math_factorial_trailing_zeroes",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_math_fibonacci",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_math_fibonacci_dp",
+  "split": "val",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_math_fibonacci_fast",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_math_fibonacci_formula",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_math_gcd",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_math_is_armstrong",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_math_large_factorials",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_math_lcm",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_math_lerp",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_math_palindrome",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_math_prime",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_math_prime_factoriziation",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_math_prime_sieve",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_math_strong_number",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_misc_demonetization",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_misc_hamming_distance",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_misc_lexicographic_permutations",
+  "split": "val",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_misc_longest_subsequence",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_misc_mcnaughton_yamada_thompson",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_misc_mirror",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_misc_pid",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_misc_poly_add",
+  "split": "val",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_misc_postfix_evaluation",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_misc_quartile",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_misc_rselect",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_misc_run_length_encoding",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_misc_shunting_yard",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_misc_sudoku_solver",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_misc_tower_of_hanoi",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_misc_union_find",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_numerical_methods_bisection_method",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_numerical_methods_durand_kerner_roots",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_numerical_methods_gauss_elimination",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_numerical_methods_gauss_seidel_method",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_numerical_methods_lagrange_theorem",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_numerical_methods_lu_decompose",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_numerical_methods_mean",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_numerical_methods_median",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_numerical_methods_newton_raphson_root",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_numerical_methods_ode_forward_euler",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_numerical_methods_ode_midpoint_euler",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_numerical_methods_ode_semi_implicit_euler",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_numerical_methods_qr_decomposition",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_numerical_methods_qr_eigen_values",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_numerical_methods_realtime_stats",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_numerical_methods_secant_method",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_numerical_methods_simpsons_1_3rd_rule",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_numerical_methods_variance",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_process_scheduling_algorithms_non_preemptive_priority_scheduling",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_1_sol1",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_1_sol2",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_1_sol3",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_1_sol4",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_10_sol1",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_10_sol2",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_12_sol1",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_13_sol1",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_14_sol1",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_15_sol1",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_16_sol1",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_19_sol1",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_2_so1",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_20_sol1",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_21_sol1",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_22_sol1",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_23_sol1",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_23_sol2",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_25_sol1",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_26_sol1",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_3_sol1",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_3_sol2",
+  "split": "val",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_4_sol",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_401_sol1",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_5_sol1",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_5_sol2",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_5_sol3",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_6_sol",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_7_sol",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_7_sol2",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_8_sol1",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_8_sol2",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_9_sol1",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_project_euler_problem_9_sol2",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_searching_binary_search",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_searching_exponential_search",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_searching_fibonacci_search",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_searching_floyd_cycle_detection_algorithm",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_searching_interpolation_search",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_searching_jump_search",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_searching_linear_search",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_searching_modified_binary_search",
+  "split": "val",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_searching_other_binary_search",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_searching_pattern_search_boyer_moore_search",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_searching_pattern_search_naive_search",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_searching_pattern_search_rabin_karp_search",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_searching_sentinel_linear_search",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_searching_ternary_search",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_bead_sort",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_binary_insertion_sort",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_bogo_sort",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_bubble_sort",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_bubble_sort_2",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_bubble_sort_recursion",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_bucket_sort",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_cocktail_sort",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_comb_sort",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_counting_sort",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_cycle_sort",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_gnome_sort",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_heap_sort",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_heap_sort_2",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_insertion_sort",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_insertion_sort_recursive",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_merge_sort",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_merge_sort_nr",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_multikey_quick_sort",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_odd_even_sort",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_pancake_sort",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_partition_sort",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_patience_sort",
+  "split": "val",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_pigeonhole_sort",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_quick_sort",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_radix_sort",
+  "split": "val",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_radix_sort_2",
+  "split": "val",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_random_quick_sort",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_selection_sort",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_selection_sort_recursive",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_shaker_sort",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_shell_sort",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_shell_sort2",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "algo_sorting_stooge_sort",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "lua",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "zlib_minigzip",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "zlib_example",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "cjson",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "kilo",
+  "split": "val",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "tinyaes",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "sds",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "chibicc",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "lz4",
+  "split": "test",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O2_cet",
+   "gcc_O3"
+  ]
+ },
+ {
+  "name": "inih",
+  "split": "train",
+  "configs": [
+   "clang_O0",
+   "clang_O1",
+   "clang_O2",
+   "clang_O3",
+   "gcc_O0",
+   "gcc_O1",
+   "gcc_O2",
+   "gcc_O3"
+  ]
+ }
+]

@@ -1,0 +1,388 @@
+\documentclass[conference]{IEEEtran}
+% ---------------------------------------------------------------------------
+% CS 540 final report (IEEE conference format).  All result numbers come from
+% numbers.tex and bresults.tex, which report/gen_numbers.py generates from
+% results/raw/*.json.  Compile with the IEEEtran class (e.g. on Overleaf).
+% ---------------------------------------------------------------------------
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+\input{numbers.tex}
+\newcommand{\R}[1]{\ifcsname R:#1\endcsname\csname R:#1\endcsname\else\textcolor{red}{??}\fi}
+\newcommand{\RS}[1]{\R{#1}\,$\pm$\,\R{#1-sd}}   % mean +- std over seeds
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+\newcommand{\ins}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{1.5em}
+
+\begin{document}
+
+\title{AI Conducts Two Reverse Engineering Tasks:\\
+Function Boundary Identification and\\ Function Signature Generation}
+
+\author{\IEEEauthorblockN{Ashton Bassett and Christopher Hastings}
+\IEEEauthorblockA{Department of Computer Science\\
+Boise State University, Boise, ID, USA}}
+
+\maketitle
+
+\begin{abstract}
+Almost every security analysis of closed-source code, from commercial software to malicious software, begins by recovering the hidden structure of the program and revealing vital information such as where each function starts and what arguments it expects. Chapter~2 of \emph{AI for Cybersecurity: A Handbook of Use Cases} presents deep learning as a way to recover a program's original structure while simultaneously avoiding the intensive manual labor required of analysts by using verified training labels from open-source binaries compiled with debug information. This report covers the chapter's two use cases. The first case, function boundary identification, uses a pretrained instruction embedding model, PalmTree, which converts each instruction into a vector. A bidirectional Long Short-Term Memory (LSTM) model then marks which instruction in a 20-instruction window begins a function. The second use case, function signature generation, supplies recurrent neural networks with instruction embeddings, allowing the model to predict how many arguments a function takes, their type, and the expected return type. This report explains the threats these tasks address and describes each use case's data processing, model, and pipeline. We then replicate the boundary use case on a dataset we built from open-source C programs. The released model scores an F1 of \R{b-B1-testwindows-f1} on synthetic windows like the ones it is trained on but only \R{b4-B1-f1} on whole unseen binaries, while a redesigned model that reads each binary's code as a whole reaches \R{e1-palmtree-f1}.
+\end{abstract}
+
+\begin{IEEEkeywords}
+reverse engineering, binary analysis, function boundary detection, type inference, instruction embedding, recurrent neural networks, PalmTree, EKLAVYA
+\end{IEEEkeywords}
+
+\section{Introduction}
+A reverse engineer is handed a stripped executable and only sees a stream of bytes. They are not given any function names, markers to identify the start and end of functions, or what arguments each function expects. Before any questions of the program's functionality can be answered, its structure must be rebuilt. If done incorrectly, every subsequent step inherits any errors made beforehand. For example, a call graph built on a missed function start leaves out code, and a control flow integrity policy built on a wrong function start or argument count can block a legitimate call or permit a malicious one.
+
+Rebuilding the structure has traditionally been done with rules. A disassembler looks for familiar prologues, follows calls from known entry points, and applies conventions about how a given compiler lays out code. However, those rules are written for particular compilers, optimization levels and architectures, and they degrade the rebuilding process when any of them change~\cite{handbook}.
+
+Chapter~2 of the handbook~\cite{handbook} argues that deep learning is well suited for this problem for two reasons. First, neural networks learn structure from high-dimensional data without hand-engineered features, so no one has to write rules explicitly. Second, the problem supplies its own labels. To explain further, when an open-source program with debug information records is compiled, it provides exactly where each function begins and the type of arguments it has. A model trained on those binaries can then be applied to stripped ones. Reverse engineering becomes a supervised labeling problem with an unlimited supply of labeled data.
+
+The chapter applies this approach to two tasks:
+\begin{enumerate}
+\item Function boundary identification: finding where each function in a stripped binary begins.
+\item Function signature generation: predicting how many arguments a function takes and what type each one is.
+\end{enumerate}
+This report describes both use cases. The handbook provides code for the first use case. The second relies on code released with the EKLAVYA paper~\cite{eklavya}. Our experiments cover the first.
+
+Section~II describes the sources we read and how we used them. Section~III explains the threat that motivates both use cases. Section~IV describes the chapter's general deep learning pipeline, while Sections~V and~VI follow each use case through data processing, model architecture, and training. Section~VII describes the changes needed to run the released code and the experiments we ran. Section~VIII reports the results. Section~IX discusses challenges, limitations and possible improvements.
+
+\section{Methodology Summary}
+Our starting point is Chapter~2 of the handbook~\cite{handbook}, which provides an explanation for both use cases, as well as its companion repository~\cite{repo}. The chapter summarizes the functionality of other researchers' systems, reproduces their reported results, and supplies its own implementation of the boundary use case. When those systems are addressed, we quote only the results the chapter reports. Table~\ref{tab:sources} lists the sources and how each is used.
+
+\begin{table}[t]
+\caption{Sources and how each is used in this report}
+\label{tab:sources}
+\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\columnwidth}>{\raggedright\arraybackslash}p{0.65\columnwidth}@{}}
+\toprule
+Source & How we use it\\
+\midrule
+Handbook Ch.~2~\cite{handbook} & Pipeline, claims and reported results for both use cases\\
+Shin et al.~\cite{shin} & Byte-level boundary model and its results, as summarized in the chapter\\
+EKLAVYA~\cite{eklavya} & Signature task and its dataset, as summarized in the chapter\\
+PalmTree~\cite{palmtree} & Embedding model used by the boundary code; signature results the chapter copies from it\\
+Handbook repository~\cite{repo} & What the boundary implementation actually does; we ran it\\
+EKLAVYA repository~\cite{eklavyarepo} & Signature code the chapter links to; not run\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each use case we looked for four things: what the model is given as input, where its labels come from, how its samples are formed, and how its results were measured.
+
+To replicate the boundary implementation, we reconstructed the missing dataset by compiling open-source programs and extracting function starts from their symbol tables, adapted the model to run on current software, and implemented a whole-binary evaluation. On the other hand, the signature implementation requires an older Python and TensorFlow environment. As a result, we describe it as the chapter presents it but did not run it.
+
+We limit our scope to x86-64 Linux (ELF) binaries compiled from C. We chose x86-64 over 32-bit code because PalmTree's vocabulary is built from 64-bit code, with registers and operand sizes such as \ins{rax}, \ins{r12} and \ins{qword}. The released code disassembles binaries in 32-bit mode, which does not match the model it feeds instructions to.
+
+\section{The Cybersecurity Threat}
+\subsection{Why reverse engineering is needed}
+Reverse engineering (RE) is used to recover information about a program's original source code given its binary~\cite{handbook}. It is important in cybersecurity because much of the software examined by analysts comes without its source code~\cite{handbook}. RE is imperative in the process of implementing protective measures on binary-only programs, as the program's structure must first be recovered~\cite{handbook}. Additionally, when dealing with malicious software, such as ransomware, flow graphs of its sometimes obfuscated code must be built to find encryption keys~\cite{handbook}.
+
+\subsection{Why it is difficult}
+When done by hand, RE takes a great deal of effort. It requires an analyst to guess function location, determine the use of any accessed data, follow control and data flow, and ultimately combine all of their knowledge to fully understand the functionality of the entire program~\cite{handbook}. Some of this work can be automated using existing tools. However, these tools often rely on rules about how specific compilers generate code~\cite{handbook}. When factors like the programming language, the compiler and its options, processor architecture, the operating system, or obfuscation change the code or resist analysis, it becomes difficult to build and maintain rule-based tools~\cite{handbook}. Our experiments show the same effect: a simple rule that looks for a typical function prologue finds almost no functions in \ins{gcc -O1} code (Section~VIII-B).
+
+\subsection{The two tasks}
+The chapter focuses on two basic RE tasks that more advanced analyses build upon~\cite{handbook}. As stated earlier, the first is function boundary identification, which finds where each function begins and ends in a binary's code. The second, function signature generation, predicts a function's number and type of arguments, as well as the type of its return value~\cite{handbook}.
+
+\section{How AI Is Used: The Deep Learning Pipeline}
+The chapter organizes both use cases into one pipeline with six stages, which are raw data, annotation, processing, embedding, model and training~\cite{handbook}. This section describes the stages in general, and Fig.~\ref{fig:pipeline} shows them as applied to boundary identification. Sections~V and~VI follow each use case through them.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  st/.style={draw=black!70, rounded corners=1.5pt, align=center, font=\scriptsize,
+             minimum width=2.5cm, minimum height=0.95cm, inner sep=2pt, fill=black!4},
+  ar/.style={-{Latex[length=1.6mm]}, black!70, thick}]
+\node[st] (a) {\textbf{1. Raw data}\\open-source C programs,\\gcc/clang \texttt{O0}--\texttt{O3}};
+\node[st, right=0.35cm of a] (b) {\textbf{2. Annotation}\\function starts from\\the ELF symbol table};
+\node[st, right=0.35cm of b] (c) {\textbf{3. Processing}\\linear-sweep\\disassembly (capstone)};
+\node[st, below=0.45cm of c] (d) {\textbf{4. Embedding}\\frozen PalmTree,\\128-d per instruction};
+\node[st, left=0.35cm of d] (e) {\textbf{5. Model}\\BiLSTM tagger,\\$P(\text{start})$ per instruction};
+\node[st, left=0.35cm of e] (f) {\textbf{6. Training and use}\\weighted loss; then run\\on stripped binaries};
+\draw[ar] (a) -- (b); \draw[ar] (b) -- (c); \draw[ar] (c) -- (d);
+\draw[ar] (d) -- (e); \draw[ar] (e) -- (f);
+\end{tikzpicture}
+\caption{The chapter's six-stage pipeline~\cite{handbook}, as applied to function boundary identification in this report. Labels come free from the symbol table during training; a deployed model sees only stripped binaries.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Raw data and data annotation}
+The reverse engineering process always starts from stripped binaries~\cite{handbook}. It is easy to collect raw data for training because many binaries, as well as their source code, are widely available in the form of utility programs and open-source projects~\cite{handbook}. For boundary identification, the raw data are byte sequences cut from a binary's text section. For signature generation, they are all the instruction bytes of one function~\cite{handbook}.
+
+Labels for data annotation come from the source code. When a program is compiled from source code, the information needed to complete each task can be collected easily. Additionally, it is not difficult to pass that information from the source code to the binary, for example through DWARF debug information~\cite{handbook,dwarf}. For boundary identification, each instruction or byte is labeled by whether it starts a function. For signature generation, each function has three labels, those being its number of arguments, the type of each argument, and its return type~\cite{handbook}.
+
+\subsection{Processing and embedding}
+Data processing extracts instruction sequences from the binary files, using tools such as objdump, readelf and pyelftools~\cite{handbook,pyelftools}. How those instructions are processed next depends on the embedding method the model adopts. Listed below is how the chapter groups the embedding methods into three families~\cite{handbook}, a grouping it takes from PalmTree~\cite{palmtree}:
+\begin{itemize}
+\item \textbf{Raw bytes:} Each byte of an instruction's machine code is encoded directly, for example as a 256-dimensional one-hot vector~\cite{deepvsa} or as an 8-dimensional binary vector~\cite{shin}. Raw-byte encoding is generally the simplest form of embedding, as it does not require disassembly. However, its downside is that the functionality of each instruction is hidden by the raw bytes. This is because x86 instructions use variable-length encoding, so a byte's position could mean different things in different instructions. This makes learning difficult for a neural network, as it must learn each instruction's structure from scratch~\cite{handbook}.
+\item \textbf{Encoding of disassembled instructions:} In this embedding method, features are encoded from the assembly code of an instruction. This is done because assembly code holds the semantic definitions of instructions in a more comprehensible way. These are simple to compute but discard whatever the chosen features omit.
+\item \textbf{Representation learning:} An embedding for each instruction is learned from a large corpus, as done by Asm2Vec~\cite{asm2vec}, or by a model pre-trained on assembly code, as done by PalmTree~\cite{handbook,palmtree}.
+\end{itemize}
+
+The chapter suggests which family to use based on data and computing power~\cite{handbook}. Learned representations are typically the most attractive for embedding as they avoid the need for designing complex features by hand and can learn higher-level features rather than purely syntactic ones~\cite{handbook,palmtree}. However, they need large training sets and consume a large amount of computing resources~\cite{handbook}. Pre-trained models address both of these disadvantages. These models can be trained using a large number of programs publicly available on the internet. Additionally, once a model is trained, it can be reused for future downstream tasks~\cite{handbook}. Therefore, the chapter recommends representation learning with a pre-trained model when one exists, representation learning using one's own data if enough training data and computational resources are available, and encoding disassembled instructions otherwise~\cite{handbook}.
+
+The boundary implementation follows the first recommendation and uses PalmTree, a pre-trained model that treats each instruction as a short sentence of tokens and learns from three self-supervised tasks~\cite{handbook}. The first task is a masked language model, which predicts masked tokens from the rest of their instruction and so teaches the internal structure of instructions. The second is a context window prediction, which teaches how instructions relate to each other. Lastly, def-use prediction teaches data dependence between instructions~\cite{handbook}. The chapter's design for signature generation also uses a pre-trained model, and the results it reports for that task compare embeddings from all three families (Section~VI-D)~\cite{handbook}.
+
+\subsection{Model architecture, training, and deployment}
+The model architecture for the RE tasks chosen by the chapter builds upon the instruction embedding methods described above~\cite{handbook}. For function boundary identification, the chapter notes that this step is fairly straightforward. Once instruction embedding is learned, a simple output layer is added to predict the function layout. That is, it predicts where the start and the end of a function are. For function signature generation, a recurrent neural network (RNN), or any of its variants, reads the embeddings of a function's instructions. An output layer then predicts the signature of the function~\cite{handbook}.
+
+The chapter names three issues in model training~\cite{handbook}. First, pre-training a model requires a large amount of GPU resources, which may not be available to a majority of people. Second, the training data can be heavily imbalanced. As stated in the chapter, a single function could have thousands of bytes with only one start and one end, and argument counts can be unevenly distributed across functions. It is suggested to either downsample the majority classes or use a weighted loss function that penalizes errors on the minority classes more heavily. Lastly, models must balance precision against recall~\cite{handbook}.
+
+For deployment, the chapter proposes two options~\cite{handbook}. The model can be integrated into an RE platform such as IDA Pro~\cite{idapro} or Binary Ninja~\cite{binja}, although pre-trained models are large and need substantial computing resources. Alternatively, it can be deployed as an online service, where a company runs the model and data processing on a cloud server, and users upload the binaries they want analyzed and receive the results~\cite{handbook}.
+
+% ===========================================================================
+\section{Use Case 1: Function Boundary Identification}
+\subsection{Problem formulation}
+Shin et al.\ formulate boundary identification at the byte level. A recurrent network reads the raw bytes of the text section and labels each byte as a function start, a function end, or neither~\cite{handbook,shin}. On ELF x86 binaries they report a precision of 0.9775, recall of 0.9534 and F1 of 0.9653~\cite{handbook,shin}.
+
+The chapter's implementation~\cite{repo} works at the instruction level instead. A sample is a window of 20 consecutive instructions, $x_0,\dots,x_{19}$, with a label $y_i\in\{0,1\}$ for each position, and exactly one label equal to 1, marking the first instruction of a function. The model must say which of the 20 positions starts a function. However, function ends are not predicted.
+
+\subsection{Data processing}
+The repository contains the training code but neither its training data nor the tool that produced it. Training starts from intermediate files that were never released, and although the chapter states that ``ready-to-used'' [sic] training sets are in the repository~\cite{handbook}, we found none in any commit. The only commits that touch Chapter~2 date from February 2022. To replicate, we built the data from source code:
+\begin{enumerate}
+\item Compile each program with gcc and clang at \ins{O0}--\ins{O3}, keeping symbols (Section~VII-B).
+\item Parse each ELF file and read every function symbol in the \ins{.text} section that has a non-zero size. Any names for the same addresses are merged. These symbols are the ground truth.
+\item Disassemble the whole \ins{.text} section with capstone~\cite{capstone} in a linear sweep. Every true function start falls on an instruction boundary of this sweep (100\% in all eight configurations), so no labels are lost.
+\item Render each instruction exactly as the repository's \ins{get\_disas()} does, and, for experiment B3, also in PalmTree's token format.
+\end{enumerate}
+
+The released preprocessing script then builds one sample per function, and we reproduce it exactly. It draws a random $k$ between 5 and 15, takes the last $k$ instructions of the function, and appends the first $20-k$ instructions of the same function. The label marks position $k$, the first instruction of the function's head. Each instruction is rendered as space-separated tokens, for example \ins{mov qword ptr [ rbp - 8 ] rax} in our x86-64 data. The training script reads at most 100 sample files, keeps only the first 10,000 samples, shuffles them, and holds out 10\% at random for validation.
+
+Three properties of these samples define the task the model learns. First, the instructions before the start are the function's own tail rather than the end of the preceding function, with no padding or data between them. Second, every window contains exactly one start. Third, that start always falls at a position from 5 to 15. In a real binary, the code before a start belongs to a different function, and a 20-instruction window can contain no starts or several. The chapter itself describes samples closer to real layout: equal-length windows cut from a binary's text section, padded with zeros when short~\cite{handbook}. Windows cut that way contain neighboring functions, padding, and any number of starts. Experiment B4 (Section~VII-C) applies the released model to real code layout.
+
+\subsection{Model architecture}
+Each instruction is embedded by frozen PalmTree into a 128-dimensional vector $e_i$. The classifier, written with explicit LSTM cells, is
+\begin{align}
+\overrightarrow{h}_i &= \mathrm{LSTM}_f(e_i,\overrightarrow{h}_{i-1}),\quad
+\overleftarrow{h}_i = \mathrm{LSTM}_b(e_i,\overleftarrow{h}_{i+1}),\\
+z_i &= \mathrm{LSTM}_2\big([\overrightarrow{h}_i;\overleftarrow{h}_{\pi(i)}],\, z_{i-1}\big),\\
+p(y_i\mid x) &= \mathrm{softmax}(W z_i + b).
+\end{align}
+The forward and backward cells each have 128 hidden units, the second-level cell has 256, and the final linear layer maps 256 values to two classes. The model has 791,042 trainable parameters. Initial hidden states are drawn at random (Kaiming normal initialization) on every forward pass, so the same input can produce slightly different outputs.
+
+In a standard bidirectional network, $\pi(i)=i$: position $i$ combines the forward summary of everything up to $i$ with the backward summary of everything from $i$ onward. In the released code, the backward states are collected while stepping from position 19 down to 0 and are never put back in order, so $\pi(i)=19-i$. Position 0 is paired with the backward summary of position 19, position 8 with that of position 11, and so on. The second LSTM still receives information from both directions, since it reads all pairs in sequence, but the per-position alignment that motivates a bidirectional design is lost. We call this the \emph{alignment bug}.
+
+\subsection{Embedding details}
+Three further details of how PalmTree is used differ from the chapter. First, the chapter says PalmTree's embedding is the mean of the second to last layer's hidden states~\cite{handbook}. The released code averages the final layer, and the average includes the padding positions of the 20-token input. Second, the saved PalmTree model was stored in training mode and the code never switches it to evaluation mode, so dropout is active and the same instruction receives a slightly different embedding each time. Third, the token format does not match PalmTree's vocabulary.
+PalmTree's vocabulary was built from a different disassembler's output, which writes no \ins{ptr}, writes all numbers in hexadecimal, and replaces long constants with the word \ins{address}. The repository's capstone output writes \ins{dword ptr}, prints small constants in decimal, and keeps full addresses. We checked the vocabulary directly: \ins{ptr}, decimal constants such as \ins{16}, and absolute addresses such as \ins{0x8049037} map to PalmTree's unknown token. On our test binaries, \R{b-unk-repo}\% of tokens in the repository's format are unknown to PalmTree, against \R{b-unk-palmtree}\% after rewriting them into PalmTree's format. Most memory operands and every direct call or jump target therefore lose part of their information before the model sees them.
+
+\subsection{Training}
+The model is trained with cross-entropy loss averaged over the 20 positions of each sample and summed over the 500 samples of each mini-batch. The optimizer is Adam with a learning rate of $10^{-2}$; a configuration file lists $10^{-5}$, but the training script ignores it. A scheduler lowers the learning rate when the validation loss stops improving. The original script runs 49 epochs. PalmTree is never updated; it only produces embeddings, and all learning happens in the LSTM layers.
+
+The class balance is fixed by construction at one start for every 19 non-starts. Accuracy is therefore not informative, since a model that never predicts a start is 95\% accurate; precision, recall and F1 of the start class are the meaningful measures. The released script prints them per batch only, so we added epoch-level logging.
+
+% ===========================================================================
+\section{Use Case 2: Function Signature Generation}
+\subsection{Problem formulation}
+Signature generation assumes function boundaries are already known. Given the binary code of one function, the model predicts how many arguments it takes, the type of each argument, and the type of its return value~\cite{handbook}. The chapter treats this as a collection of small classification tasks that are usually solved by separate models. As a result, each function carries three kinds of labels. The chapter's example is \ins{strcpy}, labeled with two arguments of type \ins{char*} and a return type of \ins{char*}~\cite{handbook}. The system the chapter builds on for this task is EKLAVYA~\cite{eklavya}.
+
+\subsection{Data processing}
+The raw data are all the instruction bytes of one function, and the labels come from the DWARF debug information of binaries compiled from source~\cite{handbook}. EKLAVYA's dataset adds five packages (\ins{sg3utils}, \ins{utillinux}, \ins{inetutils}, \ins{diffutils} and \ins{usbutils}) to the three used by Shin et al. For x86 it contains 370,317 functions made up of 1,598,937 distinct instructions, and for x64 370,145 functions~\cite{handbook}. Argument counts are unevenly distributed, so this task faces the same class imbalance problem as boundary detection~\cite{handbook}.
+
+Because every binary in such a dataset comes from a handful of packages, the same source function appears in many binaries compiled with different settings, with different bytes each time. How the data are divided into training and test sets therefore matters. If one compilation of a function is in the training set and another is in the test set, test accuracy overstates performance on truly new code. We split our boundary dataset by program for this reason (Section~VII-B).
+
+\subsection{Embedding and model}
+The chapter's design for this task has three steps~\cite{handbook}. A pre-trained model such as PalmTree embeds each instruction of the target function. A recurrent network reads the sequence of embeddings. An output layer then predicts the label. Unlike the boundary task, the handbook provides no implementation of its own for signature generation. Instead, its \ins{FunSignature} folder is a git submodule that points to the original EKLAVYA code~\cite{eklavyarepo}, which we did not run.
+
+\subsection{Results reported in the chapter}
+The chapter reports signature-generation results from PalmTree's evaluation, in which different instruction embeddings are plugged into the same downstream model~\cite{handbook,palmtree}. One-hot encoding reaches an accuracy of 0.309, Instruction2Vec~\cite{ins2vec} 0.311, word2vec~\cite{word2vec} 0.856 and PalmTree 0.8747, with standard deviations between 0.034 and 0.088~\cite{handbook}. These figures underlie the chapter's recommendation to prefer learned representations over hand-chosen features. Because we did not run this use case, they are the chapter's numbers rather than ours.
+
+% ===========================================================================
+\section{Experiments and Replication}
+\subsection{Making the released code run}
+The boundary implementation needed the changes in Table~\ref{tab:changes} before it could run. None of them alters the model. The network, sampling, loss, optimizer and schedule are those of the release. Because PalmTree is frozen, each distinct instruction needs to be embedded only once. Caching these embeddings allows the models to be trained on a laptop CPU.
+
+\begin{table}[t]
+\caption{Changes made to run the released boundary code}
+\label{tab:changes}
+\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.47\columnwidth}>{\raggedright\arraybackslash}p{0.46\columnwidth}@{}}
+\toprule
+Issue in released code & Change\\
+\midrule
+Training data and the tool that produced it were not released & Dataset rebuilt from compiled programs: ELF symbols and capstone\\
+Saved PalmTree model loads only with a package that is not in the repository & Installed the \ins{bert-pytorch} package whose classes the model was saved with\\
+NVIDIA GPU (CUDA) hard-coded & Runs on CPU\\
+30 data-loading processes and no entry-point guard; fails on macOS & Loading in one process\\
+PalmTree left in training mode, so dropout alters embeddings & PalmTree set to evaluation mode\\
+PalmTree recomputed for every sample in every epoch & Embeddings cached (frozen model, same results)\\
+One sample at a time through Python loops & Same cells, run on a batch at once\\
+Capstone set to 32-bit mode; PalmTree's vocabulary is 64-bit & 64-bit mode\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Dataset}
+The handbook points to the ByteWeight dataset~\cite{handbook,byteweight}, hosted outside the repository at \url{https://security.ece.cmu.edu/byteweight/}, which we could not obtain. Therefore, we built a dataset in the same way: \R{ds-programs} open-source C programs, each compiled for x86-64 with gcc~13.3 and clang~18.1 at \ins{O0}, \ins{O1}, \ins{O2} and \ins{O3}. They are 227 single-file programs from the TheAlgorithms C collection~\cite{thealgorithms} and ten programs from nine larger projects: the Lua interpreter, zlib (two programs), lz4, the chibicc C compiler, cJSON, sds, inih, kilo and tiny-AES. Programs that failed to build in any of the eight configurations were dropped. The eight builds give \R{ds-binaries} binaries with \R{ds-functions} functions, \R{ds-instructions} instructions and \R{ds-bytes} bytes of code. Only \R{ds-start-rate}\% of instructions are function starts.
+
+Three choices protect the evaluation. First, the data are split \emph{by program}: \R{ds-prog-train} programs for training, \R{ds-prog-val} for validation and \R{ds-prog-test} for testing, and all eight builds of a program fall in the same split. No function in the test set has been seen in training under any compiler setting. The test split holds \R{ds-func-test} functions, including all of lz4, chibicc, zlib and tiny-AES. Second, the C runtime's start-up functions are identical in every binary, so they are excluded from training and scoring. Third, Ubuntu's gcc inserts an \ins{endbr64} instruction at the start of most functions by default (Intel CET~\cite{cet}), which makes boundaries easy to see; we disabled it for the main dataset and built a separate CET-enabled copy of the test programs to study it (E4).
+
+\subsection{Experiments}
+Table~\ref{tab:exps} lists the experiments. The B experiments replicate the released implementation and change one detail at a time. The E experiments test a redesigned model on whole binaries.
+
+\begin{table}[t]
+\caption{Experiments}
+\label{tab:exps}
+\centering\footnotesize
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.37\columnwidth}>{\raggedright\arraybackslash}p{0.42\columnwidth}@{}}
+\toprule
+ID & Change from original & What it tests\\
+\midrule
+B1 & None & Baseline: the chapter's model on our data\\
+B2 & Backward states re-aligned ($\pi(i)=i$) & Effect of the alignment bug\\
+B3 & Tokens rewritten into PalmTree's format & Effect of the token format\\
+B4 & Scan whole unseen binaries & Performance on real code layout\\
+\midrule
+E1 & Whole-binary tagger; 3 embeddings, 2 baselines & Which instruction representation works best\\
+E2 & Train on one gcc optimization level & Generalization across levels\\
+E3 & Train on one compiler & Generalization across compilers\\
+E4 & Test on CET-enabled binaries & Effect of \ins{endbr64} markers\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{B1, original configuration.} The released model and settings, trained on windows built by the released sampling from our training programs. This is the baseline against which every change is measured, and the closest available replication of the chapter's implementation. We also score each model on \R{b-n-test} windows built the same way from the unseen test programs.
+
+\textbf{B2: alignment fix.} The backward states are reversed before being paired, so that position $i$ sees its own backward summary.
+
+\textbf{B3: tokenization.} Before embedding, each instruction is rewritten into PalmTree's token style: \ins{ptr} is dropped, decimal constants become hexadecimal, and branch targets, RIP-relative operands and long constants become the token \ins{address}. For example, \ins{mov qword ptr [rbp - 8], rax} becomes \ins{mov qword [ rbp - 0x8 ] rax}. We also run B2 and B3 together.
+
+\textbf{B4: whole-binary scan.} The seed-0 model of each variant is applied to every test binary as an analyst would apply it. A binary's instructions are laid out in address order and cut into 20-instruction windows starting every 10 instructions. Each instruction is judged by the window in which it falls at positions 5 to 14, close to the range seen in training. The first and last windows cover the edges. Predicted starts are compared with the symbol table. This changes two things at once relative to B1. The windows now follow the real code layout, where starts appear in any number and position, and the binaries are unseen.
+
+\textbf{E1: whole-binary tagger.} B4 asks how a model trained on synthetic windows behaves on real layout, and E1 trains on real layout from the start. The model reads the whole \ins{.text} section as one sequence and outputs, for every position, the probability that a function starts there. It is trained on 128-instruction stretches of real code cut at random offsets, so it sees padding, neighboring functions, and windows with zero or several starts. At test time it slides over the binary with 64 instructions of context on each side. The network is a standard two-layer bidirectional LSTM followed by a linear layer. Class imbalance is handled by weighting the start class five times in the loss and choosing the decision threshold that maximizes F1 on the validation programs. Adam (learning rate $2\times10^{-3}$, cosine schedule) runs for 10 epochs; because the byte model is slower, it runs for 8 epochs in E1, 6 in E2 and 5 in E3. We compare one representation from each family of Section~IV-B with the same tagger: (i) \emph{bytes}, a one-hot encoding of each byte with a bidirectional GRU, following Shin et al.~\cite{shin}; (ii) \emph{opcode}, a learned embedding of the mnemonic plus a coarse operand pattern such as \ins{mem,reg}; and (iii) \emph{PalmTree}, the frozen 128-dimensional embedding in PalmTree's token format, averaged over real tokens only. Two non-neural baselines show what learning adds: a rule set (a start follows alignment padding after \ins{ret}, \ins{jmp}, \ins{ud2}, \ins{hlt} or a call, or matches \ins{push rbp; mov rbp,rsp}; on CET binaries an \ins{endbr64} also counts as a start), chosen as the best of eight variants on the training programs, and gradient-boosted decision trees over the mnemonics of the three instructions on either side, the operand pattern, a preceding-padding flag and the address alignment. The trees stand in for pre-deep-learning learned detectors such as ByteWeight~\cite{byteweight}. PalmTree and opcode models are trained with three random seeds; the byte model, which is about four times slower, with one.
+
+\textbf{E2--E4, generalization.} E2 trains each embedding on a single gcc optimization level and tests on all four. E3 trains on one compiler and tests on the other. E4 applies the E1 models, trained without CET, to the CET-enabled test binaries.
+
+\subsection{Metrics}
+For boundaries we report precision, recall and F1 of the function-start class, together with the underlying counts of true positives, false positives and false negatives. For B1--B3 they are computed over the 20 positions of each window; for B4 and E1--E4 over every instruction of every test binary, counting a start as found only if its address matches exactly. Precision measures how many predicted starts are real. Recall measures how many real starts were found. For a CFI or rewriting tool, recall usually matters more, since a missed start breaks legitimate control flow, whereas for an analyst browsing a disassembly, false starts are the more visible cost.
+
+\subsection{Environment}
+Experiments ran on a cloud machine with 2 CPU cores (Intel Xeon, 2.1\,GHz) and 7\,GB of RAM, without a GPU, using Python~3.13, PyTorch~2.15, capstone~5.0, pyelftools and scikit-learn~1.9. PalmTree embeds all 115,872 distinct instructions of the dataset in under three minutes on this machine; a PalmTree tagger trains in about three minutes. Our code, dataset and trained models are available at \url{https://github.com/christopherhasti/ai-reverse-engineering-function-boundaries}.
+
+% ===========================================================================
+\section{Results}
+\subsection{Replication of the released implementation (B1--B4)}
+\input{bresults.tex}
+
+\subsection{Comparison of representations (E1)}
+Table~\ref{tab:e1} and Fig.~\ref{fig:e1} compare the five approaches on the unseen test programs. All three learned representations beat both baselines, and the pre-trained PalmTree embedding is best overall, with an F1 of \RS{e1-palmtree-f1} over three seeds. Its precision (\R{e1-palmtree-precision}) is the highest of all approaches. When it reports a function start, the start is almost always real. Opcode embeddings come close (F1 \RS{e1-opcode-f1}), and raw bytes trail at \R{e1-byte-f1}. Our byte model's F1 is in the same range as Shin et al.'s x86-64 result reported in the chapter (0.9232)~\cite{handbook}, although the datasets differ.
+
+\begin{table}[t]
+\caption{Function-start detection on unseen test programs, all eight configurations (E1). Mean $\pm$ std over 3 seeds where shown.}
+\label{tab:e1}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Approach & Precision & Recall & F1\\
+\midrule
+Rules (padding/prologue) & \R{e1-heuristic-precision} & \R{e1-heuristic-recall} & \R{e1-heuristic-f1}\\
+Gradient-boosted trees & \R{e1-gbt-precision} & \R{e1-gbt-recall} & \R{e1-gbt-f1}\\
+Bytes + BiGRU (Shin) & \R{e1-byte-precision} & \R{e1-byte-recall} & \R{e1-byte-f1}\\
+Opcode + BiLSTM & \RS{e1-opcode-precision} & \RS{e1-opcode-recall} & \RS{e1-opcode-f1}\\
+PalmTree + BiLSTM & \RS{e1-palmtree-precision} & \RS{e1-palmtree-recall} & \RS{e1-palmtree-f1}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_f1_by_config.pdf}
+\caption{F1 of function-start detection for each compiler and optimization level on unseen test programs (E1). Error bars (opcode and PalmTree only): standard deviation over three seeds; the other approaches ran once.}
+\label{fig:e1}
+\end{figure*}
+
+The gap between approaches depends on the optimization level. Every neural model is near-perfect at \ins{O0}, where each function begins with a frame-pointer prologue. With optimization the differences appear: on gcc \ins{O3}, F1 is \R{e1-heuristic-gcc_O3} for the rules, \R{e1-gbt-gcc_O3} for the trees, \R{e1-byte-gcc_O3} for bytes, \R{e1-opcode-gcc_O3} for opcodes and \R{e1-palmtree-gcc_O3} for PalmTree. The rule set illustrates Section~III-B. On gcc \ins{O1} its F1 is \R{e1-heuristic-gcc_O1}, because gcc at that level neither keeps the frame pointer nor pads between functions, so neither rule ever fires.
+
+\subsection{Generalization (E2, E3)}
+Fig.~\ref{fig:e2} shows what happens when each model is trained on a single gcc optimization level. Models trained only on \ins{O0} fail on optimized code: they learn that a function starts at \ins{push rbp; mov rbp,rsp}, which optimized code rarely contains. Beyond that, the representations differ sharply. The byte model hardly transfers at all (mean F1 \R{e2-byte-offdiag-mean} when the test level differs from the training level), although it was also trained for fewer epochs. Both instruction-level representations transfer far better: opcodes average \R{e2-opcode-offdiag-mean} and PalmTree \R{e2-palmtree-offdiag-mean}. Which of the two is better depends on the training data. Trained on optimized code (\ins{O2} or \ins{O3}), PalmTree transfers best, averaging \R{e2-palmtree-from-opt} on the other levels against \R{e2-opcode-from-opt} for opcodes. Trained on \ins{O2}, it scores \R{e2-palmtree-O2-O0}, \R{e2-palmtree-O2-O1} and \R{e2-palmtree-O2-O3} on \ins{O0}, \ins{O1} and \ins{O3}. Trained on \ins{O0} or \ins{O1}, it averages only \R{e2-palmtree-from-unopt} against \R{e2-opcode-from-unopt} for opcodes. Describing instructions by what they do rather than by their bytes is what makes transfer possible, as the chapter argues, but a richer pre-trained representation does not compensate for training data that lacks the patterns of optimized code.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig5_cross_optimization.pdf}
+\caption{F1 when training on one gcc optimization level (rows) and testing on another (columns), unseen test programs (E2). The color scale runs from 0 to 1.}
+\label{fig:e2}
+\end{figure*}
+
+Across compilers (Table~\ref{tab:e3}), models trained on gcc lose little on clang, but models trained on clang reach only \R{e3-byte-clang-gcc}--\R{e3-opcode-clang-gcc} F1 on gcc code, against \R{e3-byte-gcc-gcc}--\R{e3-palmtree-gcc-gcc} for models trained on gcc. gcc's output is the more varied of the two in our data. It split 165 functions into separate hot and cold parts where clang split none, and it placed 22,685 runs of padding inside functions against clang's 15,139. A model trained on clang has not seen those patterns. Training on both compilers and all levels, as in E1, avoids most of these losses.
+
+\begin{table}[t]
+\caption{Cross-compiler generalization, F1 (E3)}
+\label{tab:e3}
+\centering\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Train $\rightarrow$ test & gcc$\rightarrow$gcc & gcc$\rightarrow$clang & clang$\rightarrow$clang & clang$\rightarrow$gcc\\
+\midrule
+Bytes & \R{e3-byte-gcc-gcc} & \R{e3-byte-gcc-clang} & \R{e3-byte-clang-clang} & \R{e3-byte-clang-gcc}\\
+Opcode & \R{e3-opcode-gcc-gcc} & \R{e3-opcode-gcc-clang} & \R{e3-opcode-clang-clang} & \R{e3-opcode-clang-gcc}\\
+PalmTree & \R{e3-palmtree-gcc-gcc} & \R{e3-palmtree-gcc-clang} & \R{e3-palmtree-clang-clang} & \R{e3-palmtree-clang-gcc}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Intel CET (E4)}
+With CET enabled, gcc places \ins{endbr64} at the entry of every function that can be called indirectly. On our CET test binaries, the rule ``a function starts at \ins{endbr64}'' has a precision of \R{e5-endbr64_only_rule-cet-precision} but a recall of only \R{e5-endbr64_only_rule-cet-recall}: static functions whose address is never taken receive no marker. CET therefore helps but does not solve the problem. The models trained without CET react differently (Fig.~\ref{fig:e4}). Bytes and trees improve (byte F1 \R{e5-byte-nocet-f1} $\rightarrow$ \R{e5-byte-cet-f1}, trees \R{e5-gbt-nocet-f1} $\rightarrow$ \R{e5-gbt-cet-f1}), opcodes dip slightly (\R{e5-opcode-nocet-f1} $\rightarrow$ \R{e5-opcode-cet-f1}), and PalmTree drops from \R{e5-palmtree-nocet-f1} to \R{e5-palmtree-cet-f1}, because \ins{endbr64} is not in PalmTree's vocabulary. Every function that CET marks now begins with an unknown token the tagger never saw in training. This is the vocabulary problem of Section~V-D in a new form. The rule set, which counts \ins{endbr64} as a start on these binaries, barely moves (\R{e5-heuristic-nocet-f1} $\rightarrow$ \R{e5-heuristic-cet-f1}) and stays far below the \ins{endbr64} rule alone, because its padding rules still produce most of its false starts. Training on CET binaries, or extending the vocabulary, would be needed before deployment on modern Linux distributions.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig8_cet_effect.pdf}
+\caption{F1 on the gcc \ins{-O2} test programs without and with Intel CET (E4). Models were trained without CET.}
+\label{fig:e4}
+\end{figure}
+
+\subsection{Errors and cost}
+Across all eight test configurations the seed-0 PalmTree tagger misses \R{ea-fn-total} starts and reports \R{ea-fp-total} false ones. Most misses come right after a \ins{ret} or \ins{jmp} followed by alignment padding (\R{ea-fn-after-ret-padding} and \R{ea-fn-after-jmp-padding} of the \R{ea-fn-total}, respectively). False starts gather around the same instructions: 95 of the \R{ea-fp-total} follow a \ins{ret} (\R{ea-fp-after-ret-padding} with padding, \R{ea-fp-after-ret} without), and \R{ea-fp-after-jmp-padding} follow a \ins{jmp} and padding. At \ins{O2} and above, compilers also pad \emph{inside} functions to align loop heads and branch targets, so padding after a \ins{ret} does not by itself mean a new function. A typical false start is a \ins{switch} that gcc compiles into a separate aligned \ins{lea rax,[rip+\dots]; ret} block per case, where each block looks exactly like a tiny function. Missed starts also follow calls to functions that never return, such as \ins{exit}, where no \ins{ret} separates the two functions.
+
+The models are small and fast. The PalmTree tagger has \R{e6-palmtree-params} trainable parameters on top of the frozen 3.2M-parameter PalmTree encoder, and labels the \R{e6-test-mb}\,MB test set in \R{e6-palmtree-sec}\,s on two CPU cores once embeddings are cached. The byte model needs \R{e6-byte-sec}\,s because it takes one recurrent step per byte rather than per instruction. Either deployment option of Section~IV-C is practical at this cost.
+
+% ===========================================================================
+\section{Discussion}
+\subsection{Challenges}
+The largest obstacle was that the released code could not run as published (Table~\ref{tab:changes}). The dataset it expects was never released, so we had to rebuild one, and doing so required decisions the chapter does not discuss. We had to decide which programs to use, how to split them, and what to do with start-up code that is identical in every binary. Additionally, several problems in the code are silent. Problems like the alignment bug, the dropout left on in PalmTree, the unused learning rate and the token mismatch all run without error and still produce a model that looks accurate on its own validation data. They are found only by reading the code against the chapter, and their effect is known only by testing each one separately, as B2 and B3 do for two of them. The chapter also disagrees with itself and its code in places. Besides the sampling of Section~V-B and the pooling layer of Section~V-D, its Section~2.6 presents Table~2.1 as results on function boundary identification, although the table reports signature generation, and the snippet it labels as code for function boundary identification (Code~2.5) is copied from EKLAVYA, a signature generation system~\cite{handbook}.
+
+\subsection{Limitations}
+Our dataset is about 12 times smaller than the dataset Shin et al.\ used, which has 274,285 x86 functions~\cite{handbook}, and it covers only C programs, x86-64 ELF, two compilers and Linux. It contains no obfuscated code or hand-written assembly. Linear sweep disassembly works here because gcc and clang keep data out of \ins{.text} on x86-64. It would fail on code that embeds data, such as some Windows binaries or obfuscated malware. We score only function starts, not ends, and gcc's \ins{.cold} fragments count as separate functions in our labels. The byte model was trained with one seed because of our own computing limits. Finally, we did not run the signature implementation. The numbers in Section~VI are those reported in the chapter.
+
+\subsection{Improvements}
+Our results suggest four improvements. (1) Train on a mix of compilers, optimization levels and CET settings. E2--E4 show that what the training data covers largely determines how well a model transfers. (2) Evaluate on whole binaries split by program. Synthetic windows and overlapping splits both overstate accuracy. (3) Keep the representation and the disassembler consistent. Rewriting tokens into PalmTree's format, and extending its vocabulary with newer instructions such as \ins{endbr64}, costs nothing at run time. (4) Add evidence the tagger does not use. Targets of direct \ins{call} instructions are almost always function starts, and a post-processing step could reject predicted starts that fall inside a straight run of code. Fine-tuning PalmTree rather than freezing it, and extending the pipeline to signature generation with the same embeddings, are natural next steps.
+
+% ===========================================================================
+\section{Conclusion}
+Chapter~2 of the handbook makes a convincing case that function boundaries can be learned from compiled code with free labels, and our replication supports it. A bidirectional LSTM over frozen PalmTree embeddings finds function starts in unseen, stripped x86-64 programs with an F1 of \R{e1-palmtree-f1}, ahead of raw bytes, opcodes, decision trees and hand-written rules. Instruction-level representations transfer across optimization levels far better than raw bytes, provided the training data include optimized code. The chapter's released implementation, however, needs a dataset, several fixes and a different evaluation before its numbers mean what they appear to mean. Its synthetic windows hide the hardest part of the task, which is telling a new function apart from the padding and code around it. The remaining errors are compiler idioms that are ambiguous even to a human reader, and the main open problem is the one the chapter itself names: models that work on one compiler setting need to be shown, not assumed, to work on another.
+
+% ===========================================================================
+\IEEEtriggeratref{15}
+\begin{thebibliography}{99}
+\bibitem{handbook} P.~Liu, T.~Liu, N.~Luo, Z.~Shang, H.~Wang, Z.~Wang, L.~Zhang, and Q.~Zou, ``AI conducts two reverse engineering tasks,'' ch.~2 in \emph{AI for Cybersecurity: A Handbook of Use Cases}. Amazon (Kindle ed.), 2022. [Online]. Available: \url{https://psucybersecuritylab.github.io/book.pdf}
+\bibitem{repo} PSU Cyber Security Lab, ``AIforCybersecurity: Code for AI for Cybersecurity: A Handbook of Use Cases,'' GitHub repository. [Online]. Available: \url{https://github.com/PSUCyberSecurityLab/AIforCybersecurity}
+\bibitem{shin} E.~C.~R. Shin, D.~Song, and R.~Moazzezi, ``Recognizing functions in binaries with neural networks,'' in \emph{Proc. 24th USENIX Security Symp.}, 2015, pp.~611--626.
+\bibitem{eklavya} Z.~L. Chua, S.~Shen, P.~Saxena, and Z.~Liang, ``Neural nets can learn function type signatures from binaries,'' in \emph{Proc. 26th USENIX Security Symp.}, 2017, pp.~99--116.
+\bibitem{palmtree} X.~Li, Y.~Qu, and H.~Yin, ``PalmTree: Learning an assembly language model for instruction embedding,'' in \emph{Proc. ACM SIGSAC Conf. Computer and Communications Security (CCS)}, 2021, pp.~3236--3251.
+\bibitem{eklavyarepo} S.~Shen, ``EKLAVYA: Neural nets can learn function type signatures from binaries,'' GitHub repository. [Online]. Available: \url{https://github.com/shensq04/EKLAVYA}
+\bibitem{dwarf} DWARF Standards Committee, \emph{The DWARF Debugging Standard}. [Online]. Available: \url{https://dwarfstd.org}
+\bibitem{deepvsa} W.~Guo, D.~Mu, X.~Xing, M.~Du, and D.~Song, ``DEEPVSA: Facilitating value-set analysis with deep learning for postmortem program analysis,'' in \emph{Proc. 28th USENIX Security Symp.}, 2019, pp.~1787--1804.
+\bibitem{asm2vec} S.~H.~H. Ding, B.~C.~M. Fung, and P.~Charland, ``Asm2Vec: Boosting static representation robustness for binary clone search against code obfuscation and compiler optimization,'' in \emph{Proc. IEEE Symp. Security and Privacy (S\&P)}, 2019, pp.~472--489.
+\bibitem{byteweight} T.~Bao, J.~Burket, M.~Woo, R.~Turner, and D.~Brumley, ``ByteWeight: Learning to recognize functions in binary code,'' in \emph{Proc. 23rd USENIX Security Symp.}, 2014, pp.~845--860.
+\bibitem{ins2vec} Y.~J. Lee, S.-H. Choi, C.~Kim, S.-H. Lim, and K.-W. Park, ``Learning binary code with deep learning to detect software weakness,'' in \emph{Proc. 9th Int. Conf. Internet (ICONI)}, 2017.
+\bibitem{word2vec} T.~Mikolov, K.~Chen, G.~Corrado, and J.~Dean, ``Efficient estimation of word representations in vector space,'' arXiv:1301.3781, 2013.
+\bibitem{idapro} C.~Eagle, \emph{The IDA Pro Book}, 2nd~ed. San Francisco, CA, USA: No Starch Press, 2011.
+\bibitem{binja} Vector 35, ``Binary Ninja.'' [Online]. Available: \url{https://binary.ninja}
+\bibitem{capstone} N.~A. Quynh, ``Capstone: The ultimate disassembly framework.'' [Online]. Available: \url{https://www.capstone-engine.org}
+\bibitem{pyelftools} E.~Bendersky, ``pyelftools,'' GitHub repository. [Online]. Available: \url{https://github.com/eliben/pyelftools}
+\bibitem{thealgorithms} The Algorithms, ``TheAlgorithms/C,'' GitHub repository. [Online]. Available: \url{https://github.com/TheAlgorithms/C}
+\bibitem{cet} Intel Corporation, \emph{Control-flow Enforcement Technology Specification}, 2019.
+\end{thebibliography}
+
+\end{document}

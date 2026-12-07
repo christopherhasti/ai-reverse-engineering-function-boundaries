@@ -1,0 +1,10 @@
+B1 seed0 epoch  1  val P 0.962 R 0.435 F1 0.599  lr 1e-02
+B1 seed0 epoch  7  val P 0.975 R 0.980 F1 0.978  lr 1e-02
+B1 seed0 epoch 14  val P 0.982 R 0.977 F1 0.979  lr 1e-02
+B1 seed0 epoch 21  val P 0.986 R 0.983 F1 0.984  lr 1e-02
+B1 seed0 epoch 28  val P 0.991 R 0.980 F1 0.985  lr 1e-02
+B1 seed0 epoch 35  val P 0.987 R 0.987 F1 0.987  lr 1e-03
+B1 seed0 epoch 42  val P 0.987 R 0.987 F1 0.987  lr 1e-04
+B1 seed0 epoch 49  val P 0.987 R 0.987 F1 0.987  lr 1e-04
+val F1 0.9870  (280s)
+saved checkpoints/repo_b1.pt

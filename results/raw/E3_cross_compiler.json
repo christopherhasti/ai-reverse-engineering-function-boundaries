@@ -1,0 +1,104 @@
+{
+ "palmtree": {
+  "gcc->gcc": {
+   "precision": 0.9663,
+   "recall": 0.9556,
+   "f1": 0.9609,
+   "tp": 4217,
+   "fp": 147,
+   "fn": 196
+  },
+  "gcc->clang": {
+   "precision": 0.9767,
+   "recall": 0.9227,
+   "f1": 0.9489,
+   "tp": 3773,
+   "fp": 90,
+   "fn": 316
+  },
+  "clang->clang": {
+   "precision": 0.9937,
+   "recall": 0.9704,
+   "f1": 0.9819,
+   "tp": 3968,
+   "fp": 25,
+   "fn": 121
+  },
+  "clang->gcc": {
+   "precision": 0.7968,
+   "recall": 0.8407,
+   "f1": 0.8182,
+   "tp": 3710,
+   "fp": 946,
+   "fn": 703
+  }
+ },
+ "opcode": {
+  "gcc->gcc": {
+   "precision": 0.9563,
+   "recall": 0.947,
+   "f1": 0.9516,
+   "tp": 4179,
+   "fp": 191,
+   "fn": 234
+  },
+  "gcc->clang": {
+   "precision": 0.9573,
+   "recall": 0.9205,
+   "f1": 0.9385,
+   "tp": 3764,
+   "fp": 168,
+   "fn": 325
+  },
+  "clang->clang": {
+   "precision": 0.991,
+   "recall": 0.9714,
+   "f1": 0.9811,
+   "tp": 3972,
+   "fp": 36,
+   "fn": 117
+  },
+  "clang->gcc": {
+   "precision": 0.7787,
+   "recall": 0.8649,
+   "f1": 0.8195,
+   "tp": 3817,
+   "fp": 1085,
+   "fn": 596
+  }
+ },
+ "byte": {
+  "gcc->gcc": {
+   "precision": 0.9052,
+   "recall": 0.8912,
+   "f1": 0.8982,
+   "tp": 3933,
+   "fp": 412,
+   "fn": 480
+  },
+  "gcc->clang": {
+   "precision": 0.8811,
+   "recall": 0.8733,
+   "f1": 0.8772,
+   "tp": 3571,
+   "fp": 482,
+   "fn": 518
+  },
+  "clang->clang": {
+   "precision": 0.969,
+   "recall": 0.9557,
+   "f1": 0.9623,
+   "tp": 3908,
+   "fp": 125,
+   "fn": 181
+  },
+  "clang->gcc": {
+   "precision": 0.7447,
+   "recall": 0.7258,
+   "f1": 0.7351,
+   "tp": 3203,
+   "fp": 1098,
+   "fn": 1210
+  }
+ }
+}

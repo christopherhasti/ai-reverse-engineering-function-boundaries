@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+data/processed/
+data/palmtree_cache*.npz
+report/*.pdf
+report/*.aux
+report/*.log
+report/*.out

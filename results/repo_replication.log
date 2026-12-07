@@ -1,0 +1,117 @@
+windows: train 9000  val 1000  test (unseen programs) 6990  [14s]
+unknown-token rate {'repo': 0.14761651839065199, 'palmtree': 0.004312598013591218}
+embedded repo format  [245s]
+embedded palmtree format  [321s]
+B1 seed0 epoch  1  val P 0.962 R 0.435 F1 0.599  lr 1e-02
+B1 seed0 epoch  7  val P 0.975 R 0.980 F1 0.978  lr 1e-02
+B1 seed0 epoch 14  val P 0.982 R 0.977 F1 0.979  lr 1e-02
+B1 seed0 epoch 21  val P 0.986 R 0.983 F1 0.984  lr 1e-02
+B1 seed0 epoch 28  val P 0.991 R 0.980 F1 0.985  lr 1e-02
+B1 seed0 epoch 35  val P 0.987 R 0.987 F1 0.987  lr 1e-03
+B1 seed0 epoch 42  val P 0.987 R 0.987 F1 0.987  lr 1e-04
+B1 seed0 epoch 49  val P 0.987 R 0.987 F1 0.987  lr 1e-04
+B1 seed0: val F1 0.9870  unseen-program windows F1 0.9634  [655s]
+B1 seed1 epoch  1  val P 0.930 R 0.748 F1 0.829  lr 1e-02
+B1 seed1 epoch  7  val P 0.989 R 0.978 F1 0.983  lr 1e-02
+B1 seed1 epoch 14  val P 0.985 R 0.990 F1 0.988  lr 1e-02
+B1 seed1 epoch 21  val P 0.979 R 0.988 F1 0.984  lr 1e-02
+B1 seed1 epoch 28  val P 0.985 R 0.987 F1 0.986  lr 1e-03
+B1 seed1 epoch 35  val P 0.986 R 0.986 F1 0.986  lr 1e-03
+B1 seed1 epoch 42  val P 0.987 R 0.986 F1 0.986  lr 1e-04
+B1 seed1 epoch 49  val P 0.985 R 0.984 F1 0.984  lr 1e-05
+B1 seed1: val F1 0.9855  unseen-program windows F1 0.9631  [974s]
+B1 seed2 epoch  1  val P 0.000 R 0.000 F1 0.000  lr 1e-02
+B1 seed2 epoch  7  val P 0.984 R 0.976 F1 0.980  lr 1e-02
+B1 seed2 epoch 14  val P 0.977 R 0.990 F1 0.984  lr 1e-02
+B1 seed2 epoch 21  val P 0.984 R 0.982 F1 0.983  lr 1e-02
+B1 seed2 epoch 28  val P 0.987 R 0.982 F1 0.984  lr 1e-03
+B1 seed2 epoch 35  val P 0.982 R 0.985 F1 0.984  lr 1e-03
+B1 seed2 epoch 42  val P 0.983 R 0.984 F1 0.984  lr 1e-04
+B1 seed2 epoch 49  val P 0.985 R 0.985 F1 0.985  lr 1e-04
+B1 seed2: val F1 0.9840  unseen-program windows F1 0.9618  [1298s]
+B2 seed0 epoch  1  val P 0.963 R 0.643 F1 0.771  lr 1e-02
+B2 seed0 epoch  7  val P 0.991 R 0.997 F1 0.994  lr 1e-02
+B2 seed0 epoch 14  val P 0.992 R 0.999 F1 0.996  lr 1e-02
+B2 seed0 epoch 21  val P 0.997 R 0.997 F1 0.997  lr 1e-02
+B2 seed0 epoch 28  val P 0.993 R 0.998 F1 0.996  lr 1e-03
+B2 seed0 epoch 35  val P 0.994 R 0.998 F1 0.996  lr 1e-03
+B2 seed0 epoch 42  val P 0.995 R 0.998 F1 0.997  lr 1e-04
+B2 seed0 epoch 49  val P 0.995 R 0.998 F1 0.997  lr 1e-05
+B2 seed0: val F1 0.9965  unseen-program windows F1 0.9912  [1641s]
+B2 seed1 epoch  1  val P 0.943 R 0.778 F1 0.853  lr 1e-02
+B2 seed1 epoch  7  val P 0.995 R 0.996 F1 0.996  lr 1e-02
+B2 seed1 epoch 14  val P 0.996 R 0.990 F1 0.993  lr 1e-02
+B2 seed1 epoch 21  val P 0.991 R 0.998 F1 0.995  lr 1e-02
+B2 seed1 epoch 28  val P 0.994 R 0.995 F1 0.995  lr 1e-03
+B2 seed1 epoch 35  val P 0.994 R 0.996 F1 0.995  lr 1e-04
+B2 seed1 epoch 42  val P 0.994 R 0.996 F1 0.995  lr 1e-04
+B2 seed1 epoch 49  val P 0.994 R 0.996 F1 0.995  lr 1e-05
+B2 seed1: val F1 0.9950  unseen-program windows F1 0.9876  [1977s]
+B2 seed2 epoch  1  val P 0.000 R 0.000 F1 0.000  lr 1e-02
+B2 seed2 epoch  7  val P 0.992 R 0.997 F1 0.995  lr 1e-02
+B2 seed2 epoch 14  val P 0.997 R 0.994 F1 0.995  lr 1e-02
+B2 seed2 epoch 21  val P 0.990 R 0.999 F1 0.995  lr 1e-02
+B2 seed2 epoch 28  val P 0.997 R 0.998 F1 0.998  lr 1e-02
+B2 seed2 epoch 35  val P 0.995 R 1.000 F1 0.998  lr 1e-02
+B2 seed2 epoch 42  val P 0.996 R 0.999 F1 0.998  lr 1e-02
+B2 seed2 epoch 49  val P 0.997 R 0.999 F1 0.998  lr 1e-02
+B2 seed2: val F1 0.9975  unseen-program windows F1 0.9909  [2303s]
+B3 seed0 epoch  1  val P 0.921 R 0.721 F1 0.809  lr 1e-02
+B3 seed0 epoch  7  val P 0.981 R 0.987 F1 0.984  lr 1e-02
+B3 seed0 epoch 14  val P 0.983 R 0.987 F1 0.985  lr 1e-02
+B3 seed0 epoch 21  val P 0.983 R 0.985 F1 0.984  lr 1e-02
+B3 seed0 epoch 28  val P 0.986 R 0.982 F1 0.984  lr 1e-03
+B3 seed0 epoch 35  val P 0.986 R 0.985 F1 0.985  lr 1e-03
+B3 seed0 epoch 42  val P 0.985 R 0.984 F1 0.984  lr 1e-04
+B3 seed0 epoch 49  val P 0.986 R 0.984 F1 0.985  lr 1e-05
+B3 seed0: val F1 0.9850  unseen-program windows F1 0.9651  [2620s]
+B3 seed1 epoch  1  val P 0.917 R 0.711 F1 0.801  lr 1e-02
+B3 seed1 epoch  7  val P 0.974 R 0.987 F1 0.981  lr 1e-02
+B3 seed1 epoch 14  val P 0.986 R 0.992 F1 0.989  lr 1e-02
+B3 seed1 epoch 21  val P 0.984 R 0.991 F1 0.988  lr 1e-02
+B3 seed1 epoch 28  val P 0.986 R 0.987 F1 0.987  lr 1e-03
+B3 seed1 epoch 35  val P 0.987 R 0.988 F1 0.988  lr 1e-03
+B3 seed1 epoch 42  val P 0.986 R 0.987 F1 0.987  lr 1e-04
+B3 seed1 epoch 49  val P 0.986 R 0.987 F1 0.987  lr 1e-05
+B3 seed1: val F1 0.9865  unseen-program windows F1 0.9618  [2933s]
+B3 seed2 epoch  1  val P 0.000 R 0.000 F1 0.000  lr 1e-02
+B3 seed2 epoch  7  val P 0.977 R 0.975 F1 0.976  lr 1e-02
+B3 seed2 epoch 14  val P 0.983 R 0.993 F1 0.988  lr 1e-02
+B3 seed2 epoch 21  val P 0.988 R 0.980 F1 0.984  lr 1e-02
+B3 seed2 epoch 28  val P 0.983 R 0.986 F1 0.985  lr 1e-03
+B3 seed2 epoch 35  val P 0.985 R 0.986 F1 0.986  lr 1e-03
+B3 seed2 epoch 42  val P 0.985 R 0.987 F1 0.986  lr 1e-04
+B3 seed2 epoch 49  val P 0.985 R 0.986 F1 0.986  lr 1e-05
+B3 seed2: val F1 0.9855  unseen-program windows F1 0.9645  [3247s]
+B2+B3 seed0 epoch  1  val P 0.939 R 0.820 F1 0.876  lr 1e-02
+B2+B3 seed0 epoch  7  val P 0.993 R 0.998 F1 0.996  lr 1e-02
+B2+B3 seed0 epoch 14  val P 0.993 R 0.996 F1 0.995  lr 1e-02
+B2+B3 seed0 epoch 21  val P 0.993 R 0.998 F1 0.996  lr 1e-02
+B2+B3 seed0 epoch 28  val P 0.995 R 0.997 F1 0.996  lr 1e-03
+B2+B3 seed0 epoch 35  val P 0.995 R 0.997 F1 0.996  lr 1e-03
+B2+B3 seed0 epoch 42  val P 0.995 R 0.998 F1 0.997  lr 1e-04
+B2+B3 seed0 epoch 49  val P 0.994 R 0.997 F1 0.996  lr 1e-05
+B2+B3 seed0: val F1 0.9960  unseen-program windows F1 0.9903  [3567s]
+B2+B3 seed1 epoch  1  val P 0.937 R 0.806 F1 0.867  lr 1e-02
+B2+B3 seed1 epoch  7  val P 0.989 R 0.999 F1 0.994  lr 1e-02
+B2+B3 seed1 epoch 14  val P 0.993 R 0.998 F1 0.996  lr 1e-02
+B2+B3 seed1 epoch 21  val P 0.992 R 0.997 F1 0.995  lr 1e-03
+B2+B3 seed1 epoch 28  val P 0.992 R 0.998 F1 0.995  lr 1e-03
+B2+B3 seed1 epoch 35  val P 0.992 R 0.998 F1 0.995  lr 1e-04
+B2+B3 seed1 epoch 42  val P 0.993 R 0.998 F1 0.996  lr 1e-04
+B2+B3 seed1 epoch 49  val P 0.992 R 0.998 F1 0.995  lr 1e-05
+B2+B3 seed1: val F1 0.9960  unseen-program windows F1 0.9905  [3919s]
+B2+B3 seed2 epoch  1  val P 0.000 R 0.000 F1 0.000  lr 1e-02
+B2+B3 seed2 epoch  7  val P 0.983 R 0.996 F1 0.990  lr 1e-02
+B2+B3 seed2 epoch 14  val P 0.996 R 0.994 F1 0.995  lr 1e-02
+B2+B3 seed2 epoch 21  val P 0.993 R 0.997 F1 0.995  lr 1e-02
+B2+B3 seed2 epoch 28  val P 0.993 R 0.998 F1 0.996  lr 1e-02
+B2+B3 seed2 epoch 35  val P 0.993 R 0.998 F1 0.996  lr 1e-03
+B2+B3 seed2 epoch 42  val P 0.994 R 0.998 F1 0.996  lr 1e-03
+B2+B3 seed2 epoch 49  val P 0.993 R 0.998 F1 0.996  lr 1e-03
+B2+B3 seed2: val F1 0.9960  unseen-program windows F1 0.9902  [4251s]
+B4 whole-binary scan with B1: P 0.280 R 0.355 F1 0.313  [4778s]
+B4 whole-binary scan with B2: P 0.224 R 0.390 F1 0.284  [4966s]
+B4 whole-binary scan with B3: P 0.307 R 0.370 F1 0.335  [5260s]
+B4 whole-binary scan with B2+B3: P 0.169 R 0.344 F1 0.227  [5447s]
+wrote /home/claude/re_fb/results/raw/B_repo_replication.json

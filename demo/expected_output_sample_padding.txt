@@ -1,0 +1,48 @@
+
+[1] Use existing binary demo/sample_gcc_O2
+
+[2] Strip the binary (this is what an analyst actually receives)
+   $ nm sample_gcc_O2.stripped  ->  nm: /tmp/tmpvzvxzna7/sample_gcc_O2.stripped: no symbols
+   .text section: 1,013 bytes at 0x1080
+
+[3] Disassemble (capstone, linear sweep) and normalize for PalmTree
+   276 instructions, 148 unique after normalization
+   lea r13, [rip + 0x2ced]                -> lea r13 [ rel address ]
+   lea r12, [rip + 0xfa4]                 -> lea r12 [ rel address ]
+   movdqa xmm0, xmmword ptr [rip + 0x1002] -> movdqa xmm0 xmmword [ rel address ]
+   mov rax, qword ptr fs:[0x28]           -> mov rax qword fs : [ 0x28 ]
+
+[4] Predict function starts: PalmTree + BiLSTM
+   PalmTree + BiLSTM                      13 starts predicted  (0.29s)
+
+[5] Recovered functions (PalmTree + BiLSTM)
+      address  P(start)  verdict   true name                  first instructions
+   0x00001080     0.957  TP        main                       push r14 ; mov r14, rsi ; mov esi, 5
+   0x00001270     0.995  TP        add                        lea eax, [rdi + rsi] ; ret ; nop word ptr cs:[rax + rax]
+   0x00001280     0.999  TP        sub                        mov eax, edi ; sub eax, esi ; ret
+   0x00001290     0.992  TP        mul                        mov eax, edi ; imul eax, esi ; ret
+   0x000012a0     1.000  TP        die                        push rax ; pop rax ; lea rdx, [rip + 0xd5b]
+   0x000012d0     1.000  TP        divide                     test esi, esi ; je 0x12da ; mov eax, edi
+   0x000012f0     1.000  TP        classify                   test edi, edi ; js 0x1311 ; mov eax, 0
+   0x00001320     1.000  TP        fib                        push r12 ; xor r12d, r12d ; push rbp
+   0x00001360     1.000  TP        day_name                   cmp edi, 6 ; ja 0x13e8 ; lea rdx, [rip + 0xcf4]
+   0x000013d0     0.555  FP        -                          lea rax, [rip + 0xc59] ; ret ; nop dword ptr [rax + rax]
+   0x000013e0     0.945  FP        -                          lea rax, [rip + 0xc4d] ; ret ; lea rax, [rip + 0xc4d]
+   0x000013f0     0.999  TP        checksum                   movzx edx, byte ptr [rdi] ; mov eax, 0x1505 ; test dl, dl
+   0x00001420     1.000  TP        bubble_sort                test esi, esi ; jle 0x1474 ; lea r9, [rdi + 4]
+
+[6] Score against ground truth from the unstripped symbol table
+   approach                                  P      R     F1   TP  FP  FN
+   PalmTree + BiLSTM                     0.846  1.000  0.917   11   2   0
+
+   In plain words:
+   PalmTree + BiLSTM: found 11 of 11 functions, 2 false alarms
+
+[7] Annotated disassembly around each predicted / true start (function sub only)
+   ----------------------------------------------------------------------
+      0x00001273  p=0.000  ret                                     
+      0x00001274  p=0.000  nop word ptr cs:[rax + rax]              <- padding
+      0x0000127f  p=0.000  nop                                      <- padding
+   >> 0x00001280  p=0.999  mov eax, edi                             <- TRUE start sub
+      0x00001282  p=0.000  sub eax, esi                            
+      0x00001284  p=0.000  ret                                     

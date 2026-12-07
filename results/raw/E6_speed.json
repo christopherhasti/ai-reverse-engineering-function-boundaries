@@ -1,0 +1,11 @@
+{
+ "test_bytes": 5320688,
+ "heuristic_sec": 0.4460451602935791,
+ "palmtree_sec": 10.978571891784668,
+ "palmtree_params": 199170,
+ "opcode_sec": 11.615235328674316,
+ "opcode_params": 182402,
+ "byte_sec": 49.404321908950806,
+ "byte_params": 130370,
+ "palmtree_transformer_params": 3228416
+}
